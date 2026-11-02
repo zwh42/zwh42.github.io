@@ -80,5 +80,77 @@
     "changes": "existing crop of the original textbook figure; no redrawing",
     "accessed": "2026-10-25",
     "sha256": "521a0e2b2c5bcfe680902e3067aed838e19b28efd22f1f23bd0bc5ded1bf328a"
+  },
+  {
+    "file": "../opc-neighborhood/source-coherence.png",
+    "title": "OPC neighborhood numerical teaching plot - source-coherence",
+    "author": "端点星日志（AI 协助程序编写）",
+    "source_page": "/assets/images/opc-neighborhood/simulate.py",
+    "original_url": "/assets/images/opc-neighborhood/source-coherence.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot from accompanying program and data; not copied from an external figure.",
+    "sha256": "c686fde971d7d5e10de0a607725392efdd8031dd38bd034550b631cfdc599958",
+    "accessed": "2026-11-01"
+  },
+  {
+    "file": "../opc-neighborhood/airy-tail-budget.png",
+    "title": "OPC neighborhood numerical teaching plot - airy-tail-budget",
+    "author": "端点星日志（AI 协助程序编写）",
+    "source_page": "/assets/images/opc-neighborhood/first_principles.py",
+    "original_url": "/assets/images/opc-neighborhood/airy-tail-budget.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot from accompanying program and data; not copied from an external figure.",
+    "sha256": "50d6b48285d9742ebd53c8d3ed59b32203196b2402b5cc40535cba27372692da",
+    "accessed": "2026-11-01"
+  },
+  {
+    "file": "../opc-neighborhood/inverse-coupling.png",
+    "title": "OPC neighborhood numerical teaching plot - inverse-coupling",
+    "author": "端点星日志（AI 协助程序编写）",
+    "source_page": "/assets/images/opc-neighborhood/first_principles.py",
+    "original_url": "/assets/images/opc-neighborhood/inverse-coupling.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot from accompanying program and data; not copied from an external figure.",
+    "sha256": "7afffd013ce8f32e6714174342ca5a3adb3e5768023360f23844e57a2b9c3a06",
+    "accessed": "2026-11-01"
+  },
+  {
+    "file": "../opc-neighborhood/radius-convergence.png",
+    "title": "OPC neighborhood numerical teaching plot - radius-convergence",
+    "author": "端点星日志（AI 协助程序编写）",
+    "source_page": "/assets/images/opc-neighborhood/simulate.py",
+    "original_url": "/assets/images/opc-neighborhood/radius-convergence.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot from accompanying program and data; not copied from an external figure.",
+    "sha256": "6866e7b68abde2092ab64d90e26faa7f6e32f1bf89da21522f358cd5ae139e03",
+    "accessed": "2026-11-01"
+  },
+  {
+    "file": "../opc-neighborhood/gradient-and-sync.png",
+    "title": "OPC neighborhood numerical teaching plot - gradient-and-sync",
+    "author": "端点星日志（AI 协助程序编写）",
+    "source_page": "/assets/images/opc-neighborhood/simulate.py",
+    "original_url": "/assets/images/opc-neighborhood/gradient-and-sync.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot from accompanying program and data; not copied from an external figure.",
+    "sha256": "516188deee2a755259cbb27128839823e458236a4f74a823b88c9961e683db47",
+    "accessed": "2026-11-01"
+  },
+  {
+    "file": "../opc-neighborhood/halo-cost.png",
+    "title": "OPC neighborhood numerical teaching plot - halo-cost",
+    "author": "端点星日志（AI 协助程序编写）",
+    "source_page": "/assets/images/opc-neighborhood/simulate.py",
+    "original_url": "/assets/images/opc-neighborhood/halo-cost.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot from accompanying program and data; not copied from an external figure.",
+    "sha256": "414597587bfe287ea050f7eff40c8726a6d050f987c5b4795ce539a8503422e6",
+    "accessed": "2026-11-01"
   }
 ]

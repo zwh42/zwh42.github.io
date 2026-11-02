@@ -1,0 +1,297 @@
+[
+  {
+    "file": "S01-mack-2008-proximity-distance.pdf",
+    "bytes": 34579,
+    "sha256": "1837190dce033ae663f8c984dce041d4e8023efe07922c4a787c255a8eda78e2"
+  },
+  {
+    "file": "S01-mack-2008-proximity-distance.txt",
+    "bytes": 8685,
+    "sha256": "7b35941258da5f2099b29e8415856f8b417dc202bb9a800510b5413c1c48b721"
+  },
+  {
+    "file": "S02-mack-2001-nils.pdf",
+    "bytes": 23738,
+    "sha256": "719d57e53daf241eec11c467fd6088ecbe5f7d8357f5a1a97d4f481a76fd8ba0"
+  },
+  {
+    "file": "S02-mack-2001-nils.txt",
+    "bytes": 7743,
+    "sha256": "4c68db4835f9eb5bb4d94e69c442914bc24b8141c81a3b9d99d06ca0a34e74dd"
+  },
+  {
+    "file": "S03-mack-2006-reaction-diffusion.pdf",
+    "bytes": 56762,
+    "sha256": "9ed263220876a3fd05bb6a65e8bb683c7e7e217ed70733a9e66bc293cfe1e62b"
+  },
+  {
+    "file": "S03-mack-2006-reaction-diffusion.txt",
+    "bytes": 7945,
+    "sha256": "b24fe4f1626365c20095aaf26de62ba8b92b801049214e63a54471060a127f43"
+  },
+  {
+    "file": "S04-cobb-1998.pdf",
+    "bytes": 1590280,
+    "sha256": "0ade5139a8ee9d6d4bf268f677af124a08037310bd7f7c40f48c11d0d451f367"
+  },
+  {
+    "file": "S04-cobb-1998.txt",
+    "bytes": 209539,
+    "sha256": "40619e4e37de4ab07446598d9c046c82956a3f886eab130c4e784f8107df47de"
+  },
+  {
+    "file": "S05-yu-pan-2007.pdf",
+    "bytes": 171029,
+    "sha256": "4920097f06c0925e724f29a89d4cfbe0954873c48a357b4a9823bb0ce72e4b83"
+  },
+  {
+    "file": "S05-yu-pan-2007.txt",
+    "bytes": 27000,
+    "sha256": "14b69e7b98d3a43694501990aa3e86876b01cc15a0ddb1c25e56cff2c313aceb"
+  },
+  {
+    "file": "S06-d2s-US10657213B2.html",
+    "bytes": 559141,
+    "sha256": "345064fa5ae5f13a8ff745797769f0e13180e6f7df4eed4a863c66ba91400f9a"
+  },
+  {
+    "file": "S06-d2s-US10657213B2.txt",
+    "bytes": 221361,
+    "sha256": "d1f7826798f95b7b71416ea269c387a2fc44f7dce0196a8fe82dd97e55d3afc7"
+  },
+  {
+    "file": "S07-tsmc-US10671052B2.html",
+    "bytes": 550305,
+    "sha256": "c20dad463cc8f15894c92c66f0f63921cdd155ae07e99ef1b522d6d404638a7e"
+  },
+  {
+    "file": "S07-tsmc-US10671052B2.txt",
+    "bytes": 206900,
+    "sha256": "b3a4a0f349140565bae57332e0452f5cee30085873208e7fc1a74ab76e1308e0"
+  },
+  {
+    "file": "S08-ibm-US7343271B2.html",
+    "bytes": 279388,
+    "sha256": "ab7fb97a7ba27f3f9a46d3152bc46888a89346bfa682ef7501b79b8a909df012"
+  },
+  {
+    "file": "S08-ibm-US7343271B2.txt",
+    "bytes": 104417,
+    "sha256": "16bac8e4853a6c892bceb09663a676584a0b7fb4f23ef04fd205a64ea88677d3"
+  },
+  {
+    "file": "S09-flare-crossref.json",
+    "bytes": 5313,
+    "sha256": "e936fdbb71d59e72f2bdbe6e4789a163fcb08db0f56d9be71d60a09ad9b16ca6"
+  },
+  {
+    "file": "S10-fuilt-2024.pdf",
+    "bytes": 4488242,
+    "sha256": "db854bb51132c90a7675da946c2d3a7d34b3861d6480c56a0335c2fdd9c9ab33"
+  },
+  {
+    "file": "S10-fuilt-2024.txt",
+    "bytes": 79621,
+    "sha256": "a17cecf432a755a44771cba5d6e53c0759431c8166efe5bd8eb6fe3f74c173a8"
+  },
+  {
+    "file": "S11-yu-pan-crossref.json",
+    "bytes": 4263,
+    "sha256": "edef92b716ca7ea2781289a5b620f26f02a3c2f4056a2a87a43ccde987e369e4"
+  },
+  {
+    "file": "S12-mit-maxwell.pdf",
+    "bytes": 939660,
+    "sha256": "532cd8552f7701054681c772b9390db60ed9210b81efc96162c618176ded6061"
+  },
+  {
+    "file": "S12-mit-maxwell.txt",
+    "bytes": 3629,
+    "sha256": "9391da7a19a538b4cae11801dd45eb4da13f570caf45120e26d5fa4905e0082b"
+  },
+  {
+    "file": "S13-mit-coherence.pdf",
+    "bytes": 3722354,
+    "sha256": "84e201cf604a7c6bcfe20d73f8f53c39b1c2bd14265e5007d1482c58edead82b"
+  },
+  {
+    "file": "S13-mit-coherence.txt",
+    "bytes": 17669,
+    "sha256": "1c55f2d038314a2bdb9930619a8e711f0f6209783051c70c263d0f6109382ffa"
+  },
+  {
+    "file": "S14-byers-2004.pdf",
+    "bytes": 406981,
+    "sha256": "144df90b8b208dc401b703d38f312c0817c72c92644cb067a8746f5afe38a88d"
+  },
+  {
+    "file": "S14-byers-2004.txt",
+    "bytes": 34910,
+    "sha256": "abbef8c6f1cf109a69a32e91d10d4c5153dfa7ffd422815169948da3591a2d8b"
+  },
+  {
+    "file": "S15-maxwell-domain-decomposition.pdf",
+    "bytes": 399970,
+    "sha256": "9557fde8217a08d455f154974c230360d49c5d31ba865b35aac9152f7c1ba9b1"
+  },
+  {
+    "file": "S15-maxwell-domain-decomposition.txt",
+    "bytes": 50085,
+    "sha256": "575e176ac9aa8a984c74b722030bfd23bcecaf1d5f7c97b4ab37011c021c17cb"
+  },
+  {
+    "file": "S17-full-chip-3d-2012.pdf",
+    "bytes": 972641,
+    "sha256": "97921c7ba4d636b8622bb29104de226586318c326f90a48248db0bab11318687"
+  },
+  {
+    "file": "S17-full-chip-3d-2012.txt",
+    "bytes": 49564,
+    "sha256": "ef1669e177b23ef42fd26f240bb2c7ae1609c836c0dbaa305b091e4807f2a374"
+  },
+  {
+    "file": "S18-sparse-matrix-2011.pdf",
+    "bytes": 479740,
+    "sha256": "883a21905bd300b6cff3662a1ab1257ca3f3aff687bbcb66189130b1d2273ead"
+  },
+  {
+    "file": "S18-sparse-matrix-2011.txt",
+    "bytes": 22811,
+    "sha256": "01a65299a7a9b904e62291b3fc2899bfede5dbdfa41e61017523064e4f86cb35"
+  },
+  {
+    "file": "S19-dlmf-recurrence.html",
+    "bytes": 125785,
+    "sha256": "b15df0d80dd5a8a8315690e717cd790a1dca0c5b7cfb9ec0f468bc80c6ae0376"
+  },
+  {
+    "file": "S19-dlmf-recurrence.txt",
+    "bytes": 11624,
+    "sha256": "18777a2898abd82e7c4e209ebee908809aad94faeee117425015fc9cd53bdac4"
+  },
+  {
+    "file": "S20-dlmf-asymptotic.html",
+    "bytes": 234108,
+    "sha256": "3aa728247de15077ca1bd4358f3a2c79d0411940e59910cca50bdf946fa2d7b0"
+  },
+  {
+    "file": "S20-dlmf-asymptotic.txt",
+    "bytes": 21871,
+    "sha256": "960cd8d986186ea799347e9171209d6cc2f74e22048e30bc52fa41250aca5961"
+  },
+  {
+    "file": "S21-scipy-fft.html",
+    "bytes": 41082,
+    "sha256": "d2001cb0bb00f71e0dc90e2a73bbde0d22341de60b4b7ec30c4f1723250b6e4f"
+  },
+  {
+    "file": "S21-scipy-fft.txt",
+    "bytes": 9527,
+    "sha256": "b8db8d144fbc04f828376388f78464e97bc550adc3a48414118116f88fe12dec"
+  },
+  {
+    "file": "S22-kirchauer-node50.html",
+    "bytes": 36476,
+    "sha256": "26a54275084d1510a8e5f1bd866ad06f13a8fd071135c03d17b4d4f906cf1417"
+  },
+  {
+    "file": "S22-kirchauer-node50.txt",
+    "bytes": 13523,
+    "sha256": "0816f321afe01000df391bd4642f458da324221f59d1ce1940f0e870e2b9e0d0"
+  },
+  {
+    "file": "S22-kirchauer-node54.html",
+    "bytes": 26278,
+    "sha256": "c1bd70a667d4ea5414d1e5aadaf5fcd675ee1ec22f64b80dceab1d9c0707e715"
+  },
+  {
+    "file": "S22-kirchauer-node54.txt",
+    "bytes": 8882,
+    "sha256": "5a1bb3d505038e534b48873fe8396d8dc7920d2c09f007b611b84afa00e0f7e9"
+  },
+  {
+    "file": "S22-kirchauer-node56.html",
+    "bytes": 6516,
+    "sha256": "d837940c486e8425068d3486cd74e815612d72e5eca3af3221f447e56599463c"
+  },
+  {
+    "file": "S22-kirchauer-node56.txt",
+    "bytes": 2410,
+    "sha256": "9d1e8746c313c81c1da8e580c506afb86acbe0f156597b695f24a9037286d3d7"
+  },
+  {
+    "file": "S22-kirchauer-node61.html",
+    "bytes": 18044,
+    "sha256": "1ec60ed844b6dffd842eb5ec5768ce89ec7849cf89f16cc374e601b9d15e90fa"
+  },
+  {
+    "file": "S22-kirchauer-node61.txt",
+    "bytes": 6813,
+    "sha256": "1687108217f141cf99e91afb52211355299c88e4cc905ea5bef2760d7bb3bbc3"
+  },
+  {
+    "file": "S22-kirchauer-node62.html",
+    "bytes": 11349,
+    "sha256": "27b7b67b3d829a68a57fe1fd47753d98bc603d9cf624cb24dc95a608bf1e45ae"
+  },
+  {
+    "file": "S22-kirchauer-node62.txt",
+    "bytes": 4465,
+    "sha256": "2e445caa470e441dac15f476bba706bb30992f0c2575b823221f9a4a142e594a"
+  },
+  {
+    "file": "S22-kirchauer-node78.html",
+    "bytes": 11786,
+    "sha256": "6a5e14616212918258c829ec0faacded1714a1f1dd2076bd6b27463f20dacc0b"
+  },
+  {
+    "file": "S22-kirchauer-node78.txt",
+    "bytes": 7142,
+    "sha256": "f2cc7bacfecde7c09a56813abacc11285e370cacb358842a996267417451f45a"
+  },
+  {
+    "file": "S25-hopkins-crossref.json",
+    "bytes": 4454,
+    "sha256": "0c356dab7533ab416f6e75ff93afe311cc1647d8825bf9c11eb4d0d3a5bc276d"
+  },
+  {
+    "file": "S26-wolf-crossref.json",
+    "bytes": 4641,
+    "sha256": "a828ef0db58014b6f0265ad1189a18a3c4380afc7f362d7f10a5fe0f05f8e09e"
+  },
+  {
+    "file": "S27-byers-crossref.json",
+    "bytes": 2083,
+    "sha256": "6bf541f941953514c3b5642188144fc11f2dcb2d349c2578ebe05f57bbb1a2e9"
+  },
+  {
+    "file": "S28-schadle-crossref.json",
+    "bytes": 11533,
+    "sha256": "215b8cfbfb4a74d7f9a9e3eafddbea874875d3c385b0935cb9f5b9aeaab0fba9"
+  },
+  {
+    "file": "S29-poonawala-crossref.json",
+    "bytes": 7584,
+    "sha256": "77ba58b76f004806262dc8cc6ee17f1dcd5f478515f29ed2c9d1c57b78f9a05b"
+  },
+  {
+    "file": "S30-richards-crossref.json",
+    "bytes": 6442,
+    "sha256": "a2d8f5e4905154cd5be90bc5034ef1573a458abf9f49665f1cc292b7f882eea4"
+  },
+  {
+    "file": "additional-fetch-manifest.json",
+    "bytes": 1881,
+    "sha256": "294bb1ca7d0c7ce4eceea24227730bf26aaf0a20a0a954b0b5abbc94e5a1e752"
+  },
+  {
+    "file": "fetch-manifest.json",
+    "bytes": 1515,
+    "sha256": "f7469401d22406eb6c6826838d501a3230efeba533d6e867dfd54fa112025cc4"
+  },
+  {
+    "file": "foundation-fetch-manifest.json",
+    "bytes": 4148,
+    "sha256": "10527f743ba1f2124b0ef5c87f0e72df2e04124d4dc2aec32427a012d92a12ba"
+  }
+]
