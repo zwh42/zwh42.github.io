@@ -16,3 +16,17 @@
 图片用于解释已注明的原理，不把示意图称为 SEM、工艺测量或本站仿真结果；照明图不被当作任何数值算例的实际源参数。原文章中来源或复用权限不完整的论文、专利配图及公式截图已移除，公式改为 LaTeX。
 
 当前配图未使用 AI 生成或 AI 增强。后续如进行 AI 辅助降噪或清晰度增强，应保留原图并注明处理方法；几何、曲线、标注和测量细节必须与来源一致。增强处理不改变原作品的署名及许可要求。
+
+## 曲线掩模制造与 OPC 进展文章
+
+2026-11-14 新增七幅厂商或论文原图，用于对应的技术评论。版权分别归原权利人；未标注为开放许可，图注链接指向原文及其版权声明。下列图像不适用本站代码的 MIT 许可。原始出处、裁切位置、处理方法及 SHA-256 均登记在 `SOURCES.json`。
+
+| 本地文件 | 原始来源与位置 | 处理 |
+| --- | --- | --- |
+| curvilinear-2026/nuflare-vsb-multi-beam.png | [PDF page 2 / slide 2](https://www.ebeam.org/docs/curvilinear-mpc-in-zero-time.pdf) | Render original page; no redrawing |
+| curvilinear-2026/vsb-mbm-throughput.png | [Fig.10; printed page 7; PDF page 8](https://design2silicon.com/wp-content/uploads/2020/08/113270K-2020.pdf) | Crop graph from rendered original page, preserving legend, axes, source date; crop pixels [455,1058,1095,1473] at 2000px page height |
+| curvilinear-2026/siemens-pwl-multigon.jpg | [FAQ / benefit of multigon based fracture](https://www.siemens.com/en-us/products/ic/calibre-manufacturing/curvilinear-data-preparation/clmdp/) | Original web asset, unchanged |
+| curvilinear-2026/synopsys-cubic-bezier.webp | [Original Fig.3](https://semiengineering.com/bringing-curvilinear-data-to-mask-data-prep/) | Original web asset, unchanged |
+| curvilinear-2026/siemens-curv-flow.jpg | [FAQ / fit into curvilinear flow](https://www.siemens.com/en-us/products/ic/calibre-manufacturing/curvilinear-data-preparation/clmdp/) | Original web asset, unchanged |
+| curvilinear-2026/siemens-hybrid-ilt-opc.png | [Fig.6; PDF page 9](https://static.sw.cdn.siemens.com/siemens-disw-assets/prod/collateral_html/15Lso9o2H0pUfrxYdJlTUY/en-US/Curves%20ahead%21%20IC%20manufacturing%20prepares%20for%20curvilinear%20masks.pdf) | Crop from rendered original PDF page; no redrawing; crop pixels [198, 1060, 1275, 1685] at 2000px page height |
+| curvilinear-2026/mwco-wafer-epe.png | [Fig.9; PDF page 7; printed page 011207-7](https://design2silicon.com/wp-content/uploads/2024/02/JM3-23056SS_online.pdf) | Crop from rendered original PDF page; no redrawing; crop pixels [390, 140, 1165, 525] at 2000px page height |

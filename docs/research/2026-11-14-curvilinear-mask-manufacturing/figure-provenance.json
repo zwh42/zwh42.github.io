@@ -1,0 +1,71 @@
+[
+  {
+    "figure": 1,
+    "file": "nuflare-vsb-multi-beam.png",
+    "source": "https://www.ebeam.org/docs/curvilinear-mpc-in-zero-time.pdf",
+    "location": "PDF page 2 / slide 2",
+    "owner": "NuFlare Technology",
+    "operation": "Render original page; no redrawing",
+    "date": "2022-09-27",
+    "sha256": "3bfcc1823ca74f2ca8d38c86b9d3d9438a83c2f2950efe2b0b5106187aab622a"
+  },
+  {
+    "figure": 2,
+    "file": "vsb-mbm-throughput.png",
+    "source": "https://design2silicon.com/wp-content/uploads/2020/08/113270K-2020.pdf",
+    "location": "Fig.10; printed page 7; PDF page 8",
+    "owner": "Original graph NuFlare; reproduced in D2S / SPIE paper",
+    "operation": "Crop graph from rendered original page, preserving legend, axes, source date; crop pixels [455,1058,1095,1473] at 2000px page height",
+    "date": "Graph 2016-06-22; paper 2020-03-31",
+    "sha256": "f94421579635ae16f0d962f75da9b6b6f11a78cf2183d67ae5d41f0edcc3929c"
+  },
+  {
+    "figure": 3,
+    "file": "siemens-pwl-multigon.jpg",
+    "source": "https://www.siemens.com/en-us/products/ic/calibre-manufacturing/curvilinear-data-preparation/clmdp/",
+    "asset": "https://images.sw.cdn.siemens.com/siemens-disw-assets/public/4o2TsJPLQkeaG7bCgtsAKO/en-US/pwl-multigon-feature-640x360.jpg",
+    "location": "FAQ / benefit of multigon based fracture",
+    "owner": "Siemens",
+    "operation": "Original web asset, unchanged",
+    "sha256": "57e8c8f0e5158545d2474b5362c1b2d15db79c48b10fbd762f5af2fb8a25c543"
+  },
+  {
+    "figure": 4,
+    "file": "synopsys-cubic-bezier.webp",
+    "source": "https://semiengineering.com/bringing-curvilinear-data-to-mask-data-prep/",
+    "asset": "https://semiengineering.com/wp-content/uploads/Synopsys_Bringing-Curvilinear-Data-to-Mask-Data-Prep-fig3.webp",
+    "location": "Original Fig.3",
+    "owner": "Synopsys",
+    "operation": "Original web asset, unchanged",
+    "date": "2024-08-15",
+    "sha256": "2cea4dc794d220503baa081a7e348e367e7060f050b5feaf215a6838160827d0"
+  },
+  {
+    "figure": 5,
+    "file": "siemens-curv-flow.jpg",
+    "source": "https://www.siemens.com/en-us/products/ic/calibre-manufacturing/curvilinear-data-preparation/clmdp/",
+    "asset": "https://images.sw.cdn.siemens.com/siemens-disw-assets/public/2FeJRzU1hFsTkn570VXFlA/en-US/calbre-curv-flow-crop-640x128.jpg",
+    "location": "FAQ / fit into curvilinear flow",
+    "owner": "Siemens",
+    "operation": "Original web asset, unchanged",
+    "sha256": "21559c5b5840e9d934023c22bf7caac9b5e778ead0f840539e615afb9998e7a7"
+  },
+  {
+    "figure": 6,
+    "file": "siemens-hybrid-ilt-opc.png",
+    "source": "https://static.sw.cdn.siemens.com/siemens-disw-assets/prod/collateral_html/15Lso9o2H0pUfrxYdJlTUY/en-US/Curves%20ahead%21%20IC%20manufacturing%20prepares%20for%20curvilinear%20masks.pdf",
+    "location": "Fig.6; PDF page 9",
+    "owner": "Siemens Digital Industries Software",
+    "operation": "Crop from rendered original PDF page; no redrawing; crop pixels [198, 1060, 1275, 1685] at 2000px page height",
+    "sha256": "0fbf38e0d950b308c4efb87a671055fa8b4cad4904b9124d4f3116f25feb5ffc"
+  },
+  {
+    "figure": 7,
+    "file": "mwco-wafer-epe.png",
+    "source": "https://design2silicon.com/wp-content/uploads/2024/02/JM3-23056SS_online.pdf",
+    "location": "Fig.9; PDF page 7; printed page 011207-7",
+    "owner": "© 2024 SPIE; authors D2S / Micron",
+    "operation": "Crop from rendered original PDF page; no redrawing; crop pixels [390, 140, 1165, 525] at 2000px page height",
+    "sha256": "c9f001d5f4a2a9c2b7c5a1b3d9beb07019d2738dd79dc58366359f739bf65fad"
+  }
+]

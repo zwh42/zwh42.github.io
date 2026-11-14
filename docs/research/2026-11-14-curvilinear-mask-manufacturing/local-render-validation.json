@@ -1,0 +1,153 @@
+{
+  "url": "http://127.0.0.1:4014/curvilinear-mask-manufacturing-opc-multigon.html",
+  "math": {
+    "count": 37,
+    "display": 3,
+    "mathErrors": [],
+    "formulas": [
+      "\\begin{aligned}\nT_{\\mathrm{VSB}}\n&\\approx \\sum_p\\sum_k\n\\left(t_{\\mathrm{ovh},p,k}+\\frac{D_{p,k}}{J_{p,k}}\\right) \\\\\n&\\quad +T_{\\mathrm{stage/cal}}.\n\\end{aligned}",
+      "p",
+      "k",
+      "t_{\\mathrm{ovh},p,k}",
+      "T_{\\mathrm{stage/cal}}",
+      "D_{p,k}",
+      "J_{p,k}",
+      "\\mathrm{C/m^2}",
+      "\\mathrm{A/m^2}",
+      "D_{p,k}/J_{p,k}",
+      "J",
+      "\\mathbf P_0",
+      "\\mathbf P_1",
+      "\\mathbf P_2",
+      "\\mathbf P_3",
+      "\\mathbf P_0",
+      "\\mathbf P_3",
+      "\\begin{aligned}\n\\mathbf B(t)\n&=(1-t)^3\\mathbf P_0+3(1-t)^2t\\mathbf P_1 \\\\\n&\\quad+3(1-t)t^2\\mathbf P_2+t^3\\mathbf P_3, \\\\\n&\\qquad 0\\le t\\le1.\n\\end{aligned}",
+      "t",
+      "\\mathbf B(t)",
+      "\\kappa\\ell\\ll1",
+      "e\\approx\\kappa\\ell^2/8",
+      "\\kappa",
+      "\\ell",
+      "e",
+      "\\ell",
+      "\\kappa",
+      "\\sqrt{10}",
+      "j",
+      "q_j",
+      "i",
+      "\\mathrm{EPE}_i",
+      "S_{ij}=\\frac{\\partial\\mathrm{EPE}_i}{\\partial q_j}.",
+      "S_{ij}",
+      "\\mathrm{EPE}_i",
+      "q_j",
+      "S_{ij}"
+    ],
+    "raw": []
+  },
+  "assets": [
+    {
+      "loaded": true,
+      "caption": true
+    },
+    {
+      "loaded": true,
+      "caption": true
+    },
+    {
+      "loaded": true,
+      "caption": true
+    },
+    {
+      "loaded": true,
+      "caption": true
+    },
+    {
+      "loaded": true,
+      "caption": true
+    },
+    {
+      "loaded": true,
+      "caption": true
+    },
+    {
+      "loaded": true,
+      "caption": true
+    }
+  ],
+  "views": [
+    {
+      "width": 1440,
+      "pageWidth": 1440,
+      "equations": [
+        {
+          "width": 652,
+          "scroll": 652,
+          "overflow": "auto",
+          "focusable": false
+        },
+        {
+          "width": 652,
+          "scroll": 652,
+          "overflow": "auto",
+          "focusable": false
+        },
+        {
+          "width": 652,
+          "scroll": 652,
+          "overflow": "auto",
+          "focusable": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "pageWidth": 390,
+      "equations": [
+        {
+          "width": 350,
+          "scroll": 350,
+          "overflow": "auto",
+          "focusable": false
+        },
+        {
+          "width": 350,
+          "scroll": 350,
+          "overflow": "auto",
+          "focusable": false
+        },
+        {
+          "width": 350,
+          "scroll": 350,
+          "overflow": "auto",
+          "focusable": false
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "pageWidth": 320,
+      "equations": [
+        {
+          "width": 288,
+          "scroll": 288,
+          "overflow": "auto",
+          "focusable": false
+        },
+        {
+          "width": 288,
+          "scroll": 288,
+          "overflow": "auto",
+          "focusable": false
+        },
+        {
+          "width": 288,
+          "scroll": 288,
+          "overflow": "auto",
+          "focusable": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
