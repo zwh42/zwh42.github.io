@@ -1,0 +1,132 @@
+{
+  "features": {
+    "Dense line": {
+      "pitch": 1.2,
+      "nominal_cd": {
+        "Nominal-only": 0.520110639277569,
+        "Through-process": 0.5250775904516766
+      },
+      "mask_width": {
+        "Nominal-only": 0.433,
+        "Through-process": 0.437
+      },
+      "source_integral_max_error": 1.6653345369377348e-16,
+      "max_cd_change_on_refinement": 1.4615543653118124e-07
+    },
+    "Isolated-line proxy": {
+      "pitch": 6.0,
+      "nominal_cd": {
+        "Nominal-only": 0.5199678778000486,
+        "Through-process": 0.5273121389849386
+      },
+      "mask_width": {
+        "Nominal-only": 0.4455,
+        "Through-process": 0.45249999999999996
+      },
+      "source_integral_max_error": 3.3306690738754696e-16,
+      "max_cd_change_on_refinement": 2.6522950895557784e-06
+    }
+  },
+  "comparison": {
+    "Nominal-only": {
+      "centered_el_at_focus_zero": 0.14861317518228057,
+      "centered_el_across_focus_plus_minus_0.32": 0.09473190635284134,
+      "centered_dof_at_6_percent_el": 0.7672339648293731,
+      "area_within_scan": 0.16277833738664665,
+      "individual_fixed_dose_intervals": {
+        "0.00": {
+          "Dense line": [
+            0.9256934124088597,
+            1.0842715982528595
+          ],
+          "Isolated-line proxy": [
+            0.9137818371405795,
+            1.1016986503447912
+          ]
+        },
+        "0.32": {
+          "Dense line": [
+            0.9482640375911635,
+            1.0945451661442334
+          ],
+          "Isolated-line proxy": [
+            0.9526340468235793,
+            1.1291846921154478
+          ]
+        },
+        "0.45": {
+          "Dense line": [
+            0.968952122856423,
+            1.103302664835975
+          ],
+          "Isolated-line proxy": [
+            0.9917825619564303,
+            1.1568824143361862
+          ]
+        }
+      }
+    },
+    "Through-process": {
+      "centered_el_at_focus_zero": 0.1356311320172625,
+      "centered_el_across_focus_plus_minus_0.32": 0.1317556860447311,
+      "centered_dof_at_6_percent_el": 0.9215020101108359,
+      "area_within_scan": 0.1671578954674095,
+      "individual_fixed_dose_intervals": {
+        "0.00": {
+          "Dense line": [
+            0.9118826169244699,
+            1.0678155660086313
+          ],
+          "Isolated-line proxy": [
+            0.890372798154339,
+            1.0722514897787756
+          ]
+        },
+        "0.32": {
+          "Dense line": [
+            0.9341221569776345,
+            1.0779633038423868
+          ],
+          "Isolated-line proxy": [
+            0.928152375657192,
+            1.0990539916488364
+          ]
+        },
+        "0.45": {
+          "Dense line": [
+            0.9545091570869768,
+            1.0866187952327393
+          ],
+          "Isolated-line proxy": [
+            0.9662156364035773,
+            1.1260581736978459
+          ]
+        }
+      }
+    }
+  },
+  "conditions": {
+    "target_cd": 0.52,
+    "cd_tolerance": 0.026,
+    "threshold": 0.25,
+    "source_half_width": 0.65,
+    "trial_width_step": 0.0005000000000000004,
+    "training_focus_cuts": [
+      -0.32,
+      -0.16,
+      0.0,
+      0.15999999999999998,
+      0.32
+    ],
+    "focus_scan": [
+      -0.65,
+      0.65,
+      261
+    ],
+    "dose_scan": [
+      0.8,
+      1.2,
+      81
+    ]
+  }
+}

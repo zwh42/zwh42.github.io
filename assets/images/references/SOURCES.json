@@ -243,5 +243,54 @@
     "source_location": "Fig.9; PDF page 7; printed page 011207-7",
     "accessed": "2026-11-14",
     "sha256": "c9f001d5f4a2a9c2b7c5a1b3d9beb07019d2738dd79dc58366359f739bf65fad"
+  },
+  {
+    "file": "../common-process-window/aerial-image.png",
+    "title": "Defocus and threshold crossings for two pitches",
+    "creator": "端点星日志",
+    "source_page": "/assets/images/common-process-window/simulate.py",
+    "original_url": "/assets/images/common-process-window/aerial-image.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot of the accompanying numerical experiment.",
+    "accessed": "2026-11-19",
+    "sha256": "6417fec26edfb937c4bb4966567e216dfce72b84cea3ee5b5206847e1bc4ca00"
+  },
+  {
+    "file": "../common-process-window/bossung.png",
+    "title": "Bossung curves for two pitches at three doses",
+    "creator": "端点星日志",
+    "source_page": "/assets/images/common-process-window/simulate.py",
+    "original_url": "/assets/images/common-process-window/bossung.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot of the accompanying numerical experiment.",
+    "accessed": "2026-11-19",
+    "sha256": "2f870abfe6d2593b30bdcce58a8b0b344a61dc487dedc21fea6e2737516f500c"
+  },
+  {
+    "file": "../common-process-window/process-window.png",
+    "title": "Common window for two pitches under two mask width fits",
+    "creator": "端点星日志",
+    "source_page": "/assets/images/common-process-window/simulate.py",
+    "original_url": "/assets/images/common-process-window/process-window.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot of the accompanying numerical experiment.",
+    "accessed": "2026-11-19",
+    "sha256": "6bbdc779a67ce61827e318167e70d02f2eda322b06fa2978c16e8a17c880e5f2"
+  },
+  {
+    "file": "common-process-window/pak-fig4-sem.jpeg",
+    "title": "Top-down SEM image of pillars",
+    "creator": "Murat Pak, Wesley Zanders, Patrick Wong, Sandip Halder",
+    "source_page": "https://doi.org/10.1016/j.mne.2021.100082",
+    "original_url": "https://imec-publications.be/bitstream/handle/20.500.12860/38975/1-s2.0-S2590007221000034-main.pdf?isAllowed=y&sequence=1#page=3",
+    "source_location": "Fig. 4, printed page 3, PDF page 3, image xref 47",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original JPEG stream extracted byte-for-byte from the publisher PDF. No cropping or enhancement.",
+    "accessed": "2026-11-19",
+    "sha256": "3705755745d19bd2557a863a2259e30c50c05e3194a7b79ecc0f98ff466ebe4a"
   }
 ]
