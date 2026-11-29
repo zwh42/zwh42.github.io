@@ -94,6 +94,16 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 [命令行参考](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/zh-CN/python-api.html)
 
+## 从 NumPy 数组生成 OASIS
+
+用 Pillow 把《蒙娜丽莎》转为灰度图，再用 NumPy 把灰度值 ≥ 128 的像素写入 `mona-lisa.oas`。脚本逐像素读回核对，并导出右侧的 PNG。离线实例包包含原图、脚本和输出。安装 `layouttk[image]` 后即可断网运行。
+
+| 原图 | 从 OASIS 读回的二值图 |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="180" height="268" loading="lazy" alt="达·芬奇的《蒙娜丽莎》"> | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-mask.png" width="180" height="268" loading="lazy" alt="《蒙娜丽莎》OASIS 版图的黑白读回预览"> |
+
+[查看 GitHub 上的 Python 示例](https://github.com/zwh42/layouttk#从-numpy-数组生成-oasis--mona-lisa) · [下载 OASIS](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [下载离线实例包](/assets/files/layouttk-agent-examples.zip) · [原图来源与公有领域说明](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
+
 ## 从 gdspy、gdstk 或 KLayout 开始
 
 | 现有工具 | 接入 layouttk 时先检查什么 |

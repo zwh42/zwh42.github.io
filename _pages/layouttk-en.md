@@ -86,3 +86,13 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 ```
 
 [CLI reference](https://layouttk.readthedocs.io/en/stable/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/stable/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)
+
+## Write OASIS from a NumPy array
+
+Convert the Mona Lisa JPEG to grayscale with Pillow and use NumPy to select pixels at 128 or higher. The script writes them to `mona-lisa.oas`, verifies the OASIS file pixel by pixel, and exports the PNG shown here. The offline download includes the source image, script and outputs. Install `layouttk[image]` before running it offline.
+
+| Source image | Binary mask read back from OASIS |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="180" height="268" loading="lazy" alt="Mona Lisa by Leonardo da Vinci"> | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-mask.png" width="180" height="268" loading="lazy" alt="The black-and-white Mona Lisa read back from OASIS"> |
+
+[See the Python example on GitHub](https://github.com/zwh42/layouttk/blob/main/README.en.md#from-a-numpy-array-to-oasis--mona-lisa) · [Download the OASIS file](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](/assets/files/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
