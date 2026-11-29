@@ -12,7 +12,7 @@ Coordinates are integer database units. `dbu_nm` gives the length of one DBU in 
 
 ## Stable release
 
-- [layouttk 0.2.0 release notes](https://github.com/zwh42/layouttk/releases/tag/v0.2.0): Bilingual changes and published packages.
+- [layouttk 0.2.0 release notes and direct wheel downloads](https://github.com/zwh42/layouttk/releases/tag/v0.2.0): Python wheels for Linux x86_64, macOS arm64, and Windows x64. Install a downloaded wheel with `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl`.
 - [Python package 0.2.0](https://pypi.org/project/layouttk/0.2.0/): CPython wheels and source distribution.
 - [Rust crate and CLI 0.2.0](https://crates.io/crates/layouttk/0.2.0): Rust package and CLI installation.
 - [Versioned Rust API](https://docs.rs/layouttk/0.2.0/layouttk/): API for the released crate.
