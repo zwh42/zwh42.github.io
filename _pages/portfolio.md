@@ -2,12 +2,12 @@
 title: 工具
 layout: menu-page
 permalink: /portfolio/
-description: "开源工具包括 layouttk 和 KLayout Python 宏。使用 layouttk 提取 GDSII / OASIS 图层、比较版图差异和导出窗口。"
+description: "开源工具包括 layouttk 和 KLayout Python 宏。使用 layouttk 在内网提取 GDSII / OASIS 图层、做布尔运算和核对版图。"
 ---
 
 ## [layouttk](/layouttk/)
 
-layouttk 是面向版图交付和数值分析的开源工具，提供 Python、Rust 和无 GUI 命令行。可以直接从 GDSII / OASIS 文件提取多个图层并保留单元依赖，生成文件清单，分别核对放置几何、层级、文字和属性。只需要局部几何时，可以直接从大文件裁出窗口；在 Python 中还可通过 NumPy 或 PyTorch 处理多边形坐标。
+layouttk 可以从 GDSII 或 OASIS 文件提取图层、合并或相减图形、从大文件裁出窗口，再核对几何、单元和属性。内网机器解压独立命令行发行包即可使用，包内有中英文入门。Python 和 Rust 接口适合将这些步骤接入现有工作流。
 
 [中文项目页](/layouttk/) · [English project page](/layouttk/en/) · [发布说明](https://github.com/zwh42/layouttk/releases/latest)
 

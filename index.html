@@ -1,6 +1,6 @@
 ---
 layout: home-page
-description: "端点星日志记录阅读、技术与开源工具，包括用于图层提取、交付核验和窗口裁片的 GDSII / OASIS 工具 layouttk。"
+description: "端点星日志记录阅读、技术与开源工具，包括可在内网抽层、做布尔运算、裁片和核验的 GDSII / OASIS 工具 layouttk。"
 ---
 <h1 class="sr-only">端点星日志</h1>
 {% if paginator.page == 1 %}
@@ -20,7 +20,7 @@ description: "端点星日志记录阅读、技术与开源工具，包括用于
   <h2 class="section-heading" id="project-title"><span class="section-prefix" aria-hidden="true">//</span> 开源项目<span class="section-rule" aria-hidden="true"></span></h2>
   <div class="entry">
     <h3><a href="{{ '/layouttk/' | relative_url }}">layouttk · GDSII / OASIS 版图工具</a></h3>
-    <p>用 Python、Rust 或命令行从 GDSII / OASIS 文件提取指定图层、核对交付版本，或直接从大文件裁出指定窗口。</p>
+    <p>从 GDSII 或 OASIS 提取图层、合并或相减图形、裁出窗口并核对结果。独立命令行可在内网使用，也提供 Python 和 Rust 接口。</p>
     <a class="read-article" href="{{ '/layouttk/' | relative_url }}">查看项目和使用示例 <span aria-hidden="true">→</span></a>
   </div>
 </section>
