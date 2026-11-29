@@ -20,7 +20,7 @@ software:
 
 [中文文档](https://layouttk.readthedocs.io/en/stable/zh-CN/) · [English](/layouttk/en/) · [GitHub 源码](https://github.com/zwh42/layouttk)
 
-**当前稳定版 0.3.1** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.3.1) · [PyPI](https://pypi.org/project/layouttk/0.3.1/) · [crates.io](https://crates.io/crates/layouttk/0.3.1)
+**当前稳定版 0.4.1** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.4.1) · [PyPI](https://pypi.org/project/layouttk/0.4.1/) · [crates.io](https://crates.io/crates/layouttk/0.4.1)
 
 | 任务 | 入口 |
 | --- | --- |
@@ -34,7 +34,7 @@ software:
 
 手上已有版图时，可先从文件提取一层并用 KLayout 打开结果。入门说明列出要替换的文件名、顶层和图层号。[按步骤抽层](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html)
 
-想先用样本练习，可以跟做抽层交付、硅光裁片和交付差异核验。实例包适用于 layouttk 0.3.1，包含中英文步骤、可提交给内网 Agent 的任务和样本。解压后打开 `layouttk/references/workflows.zh-CN.md`。[下载离线实例包](/assets/files/layouttk-agent-examples.zip)
+想先用样本练习，可以跟做抽层交付、硅光裁片和交付差异核验。实例包适用于 layouttk 0.3.1 及以上版本，包含中英文步骤、可提交给内网 Agent 的任务和样本。解压后打开 `layouttk/references/workflows.zh-CN.md`。[下载离线实例包](/assets/files/layouttk-agent-examples.zip)
 
 内网部署时，解压包中有简体中文和英文指南、Agent Skill 和可执行文件。运行 `layouttk guide --lang zh-CN` 可直接阅读内置中文指南。选定命令后加 `--help`，可查看示例、参数单位和结果说明。内网 Agent 可用 `layouttk describe --json query bounds` 只读取一条命令。
 
@@ -94,11 +94,29 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 [命令行参考](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/zh-CN/python-api.html)
 
+## 用 JSONL 批量核对交付
+
+用上面生成的 `pad.oas` 试跑。将下面三行保存为 `job.jsonl`，在同一目录执行批处理。
+
+```json
+{"id":"scan","args":["inventory","pad.oas"]}
+{"id":"extract","args":["extract","pad.oas","batch-metal.oas","--top","TOP","--layer","7/0"]}
+{"id":"verify","args":["verify","pad.oas","batch-metal.oas"]}
+```
+
+```sh
+layouttk batch job.jsonl > results.jsonl
+```
+
+`results.jsonl` 的三行应分别为 `ok`、`ok` 和 `equal`，每行带请求 ID 和来源行号。核验发现差异时返回 `different`，批处理退出码为 1。用 `--keep-going` 继续后续请求。只跑一条命令时，可加 `--format json` 获取统一报告。 [中文批处理指南](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html)
+
+Python 可用 `Layer(7, 0) + Layer(8, 0)` 组合成 `LayerSet`，直接传给 `Layout.read(..., layers=...)`。用 `cell.region(layer)` 取得放置后的填充几何，再以 `+` 计算几何并集。 [中文 Python API](https://layouttk.readthedocs.io/en/stable/zh-CN/python-api.html)
+
 ## 用公开版图生成 OASIS 和运行 Agent
 
 用 ASU/Arm ASAP7 7 nm 预测工艺库的反相器生成四实例 OASIS 阵列。在 SiEPIC 的硅光流片样本上，用 Pi 导出 1210 × 820 的 PNG，或用 OpenCode 把 `1/0` 层的 108 个放置图形逐一写成 `900/0` 层的包围盒。案例给出源文件、命令和读回结果。
 
-[中文实例与 KLayout 核验](https://layouttk.readthedocs.io/en/latest/zh-CN/public-layouts.html) · [公开测试数据与许可](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python 和 Ruby 接口对照](https://layouttk.readthedocs.io/en/latest/zh-CN/python-api.html)
+[中文实例与 KLayout 核验](https://layouttk.readthedocs.io/en/stable/zh-CN/public-layouts.html) · [公开测试数据与许可](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python 和 Ruby 接口对照](https://layouttk.readthedocs.io/en/stable/zh-CN/python-api.html)
 
 ## 从 NumPy 数组生成 OASIS
 
@@ -120,4 +138,4 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/stable/zh-CN/silicon-photonics.html)。
 
-主分支的项目代码采用 [MIT 许可证](https://github.com/zwh42/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt)
+layouttk 0.4.1 采用 [MIT 许可证](https://github.com/zwh42/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt)
