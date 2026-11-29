@@ -13,6 +13,7 @@ Coordinates are integer database units. `dbu_meters` is the length of one DBU in
 ## Start here
 
 - [Project and installation](https://zwh42.github.io/layouttk/): Python and CLI examples with expected dimensions.
+- [Simplified Chinese manual](https://layouttk.readthedocs.io/en/latest/zh-CN/): Chinese CLI and Python reference, migration, interoperability, and raster guides.
 - [Getting started](https://layouttk.readthedocs.io/page/getting-started.html): Create both formats and check them in KLayout.
 - [Command line](https://layouttk.readthedocs.io/page/command-line.html): Inspect, extract layers and check format conversion.
 - [Python API](https://layouttk.readthedocs.io/page/python-api.html): Signatures, coordinate grids and data ownership.
