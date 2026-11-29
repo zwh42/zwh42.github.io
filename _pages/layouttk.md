@@ -94,13 +94,19 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 [命令行参考](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/zh-CN/python-api.html)
 
+## 用公开版图生成 OASIS 和运行 Agent
+
+用 ASU/Arm ASAP7 7 nm 预测工艺库的反相器生成四实例 OASIS 阵列。在 SiEPIC 的硅光流片样本上，用 Pi 导出 1210 × 820 的 PNG，或用 OpenCode 把 `1/0` 层的 108 个放置图形逐一写成 `900/0` 层的包围盒。案例给出源文件、命令和读回结果。
+
+[中文实例与 KLayout 核验](https://layouttk.readthedocs.io/en/latest/zh-CN/public-layouts.html) · [公开测试数据与许可](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python 和 Ruby 接口对照](https://layouttk.readthedocs.io/en/latest/zh-CN/python-api.html)
+
 ## 从 NumPy 数组生成 OASIS
 
-用 Pillow 把《蒙娜丽莎》转为灰度图，再用 NumPy 把灰度值 ≥ 128 的像素写入 `mona-lisa.oas`。脚本逐像素读回核对，并导出右侧的 PNG。离线实例包包含原图、脚本和输出。安装 `layouttk[image]` 后即可断网运行。
+用 Pillow 把《蒙娜丽莎》转为灰度图，再用 NumPy 把灰度值 ≥ 128 的像素写入 `mona-lisa.oas`。脚本逐像素读回核对，并导出二值 PNG。右侧是 KLayout 打开 `mona-lisa.oas` 的截图。离线实例包包含原图、脚本和输出。安装 `layouttk[image]` 后即可断网运行。
 
-| 原图 | 从 OASIS 读回的二值图 |
+| 原图 | KLayout 打开的 OASIS 版图 |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="180" height="268" loading="lazy" alt="达·芬奇的《蒙娜丽莎》"> | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-mask.png" width="180" height="268" loading="lazy" alt="《蒙娜丽莎》OASIS 版图的黑白读回预览"> |
+| <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="220" loading="lazy" alt="达·芬奇的《蒙娜丽莎》"> | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-klayout.png" width="360" loading="lazy" alt="KLayout 打开 mona-lisa.oas，显示 TOP 单元的 67/20 层"> |
 
 [查看 GitHub 上的 Python 示例](https://github.com/zwh42/layouttk#从-numpy-数组生成-oasis--mona-lisa) · [下载 OASIS](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [下载离线实例包](/assets/files/layouttk-agent-examples.zip) · [原图来源与公有领域说明](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
@@ -114,4 +120,4 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/stable/zh-CN/silicon-photonics.html)。
 
-项目采用 [Boost Software License 1.0](https://spdx.org/licenses/BSL-1.0.html)。[AI 与自动化工具文档索引](/layouttk/llms.txt)
+主分支的项目代码采用 [MIT 许可证](https://github.com/zwh42/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt)
