@@ -20,7 +20,7 @@ software:
 
 [中文文档](https://layouttk.readthedocs.io/en/stable/zh-CN/) · [English](/layouttk/en/) · [GitHub 源码](https://github.com/zwh42/layouttk)
 
-**当前稳定版 0.2.0** · [直接下载 Python wheel 和发布说明](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
+**当前稳定版 0.2.0** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
 
 | 任务 | 入口 |
 | --- | --- |
@@ -42,6 +42,13 @@ cargo install layouttk --locked
 Rust 项目可以运行 `cargo add layouttk` 添加依赖。需要交换 NumPy 或 PyTorch 多边形数组时，可分别安装 `layouttk[numpy]` 或 `layouttk[torch]`。
 
 使用 CPython 3.11 或更高版本时，可直接下载平台对应的 wheel，用 `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` 离线安装。核心版图操作无需第三方 Python 包。
+
+Linux x86_64、Apple Silicon macOS 和 Windows x64 均有独立 CLI，解压即可运行，无需 Python 或 Rust 工具链。macOS arm64 和 Linux x86_64 也可通过项目 Homebrew tap 安装。
+
+```sh
+brew tap zwh42/layouttk https://github.com/zwh42/layouttk
+brew install zwh42/layouttk/layouttk
+```
 
 ## 读写 GDSII 和 OASIS
 

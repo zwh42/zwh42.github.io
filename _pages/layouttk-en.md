@@ -20,7 +20,7 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 
 [English manual](https://layouttk.readthedocs.io/en/stable/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
 
-**Stable release 0.2.0** · [Python wheel downloads and release notes](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
+**Stable release 0.2.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
 
 | Task | Entry point |
 | --- | --- |
@@ -37,6 +37,13 @@ cargo install layouttk --locked
 ```
 
 For offline installation, download the wheel for your platform and run `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` with CPython 3.11 or newer. Core layout operations require no third-party Python packages.
+
+Unpack the standalone CLI on Linux x86_64, Apple Silicon macOS, or Windows x64 and run it without a Python or Rust toolchain. The project Homebrew tap installs the same CLI on macOS arm64 and Linux x86_64.
+
+```sh
+brew tap zwh42/layouttk https://github.com/zwh42/layouttk
+brew install zwh42/layouttk/layouttk
+```
 
 ## Create both formats on a 1 nm grid
 
