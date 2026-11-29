@@ -34,7 +34,7 @@ software:
 
 手上已有版图时，可先从文件提取一层并用 KLayout 打开结果。入门说明列出要替换的文件名、顶层和图层号。[按步骤抽层](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html)
 
-想先用样本练习，可以跟做抽层交付、硅光裁片和交付差异核验。实例包适用于 layouttk 0.3.1 及以上版本，包含中英文步骤、可提交给内网 Agent 的任务和样本。解压后打开 `layouttk/references/workflows.zh-CN.md`。[下载离线实例包](/assets/files/layouttk-agent-examples.zip)
+想先用样本练习，可以跟做抽层交付、硅光裁片和交付差异核验。这三项练习适用于 layouttk 0.3.1 及以上版本。解压后打开 `layouttk/references/workflows.zh-CN.md` 查看任务、命令和样本。使用 0.4.1 或以上版本时，还可运行包中的 `layouttk/assets/batch.jsonl`。[下载离线实例包](/assets/files/layouttk-agent-examples.zip)
 
 内网部署时，解压包中有简体中文和英文指南、Agent Skill 和可执行文件。运行 `layouttk guide --lang zh-CN` 可直接阅读内置中文指南。选定命令后加 `--help`，可查看示例、参数单位和结果说明。内网 Agent 可用 `layouttk describe --json query bounds` 只读取一条命令。
 
