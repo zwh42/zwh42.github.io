@@ -20,7 +20,7 @@ software:
 
 [中文文档](https://layouttk.readthedocs.io/en/stable/zh-CN/) · [English](/layouttk/en/) · [GitHub 源码](https://github.com/zwh42/layouttk)
 
-**当前稳定版 0.3.0** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.3.0) · [PyPI](https://pypi.org/project/layouttk/0.3.0/) · [crates.io](https://crates.io/crates/layouttk/0.3.0)
+**当前稳定版 0.3.1** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.3.1) · [PyPI](https://pypi.org/project/layouttk/0.3.1/) · [crates.io](https://crates.io/crates/layouttk/0.3.1)
 
 | 任务 | 入口 |
 | --- | --- |
@@ -34,7 +34,7 @@ software:
 
 手上已有版图时，可先从文件提取一层并用 KLayout 打开结果。入门说明列出要替换的文件名、顶层和图层号。[按步骤抽层](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html)
 
-内网部署时，解压包中有简体中文和英文指南、Agent Skill 和可执行文件。使用内部大模型的 Agent 可直接运行 `layouttk --help` 或 `layouttk describe --json` 查询本机命令。
+内网部署时，解压包中有简体中文和英文指南、Agent Skill 和可执行文件。运行 `layouttk guide --lang zh-CN` 可直接阅读内置中文指南。选定命令后加 `--help`，可查看示例、参数单位和结果说明。内网 Agent 可用 `layouttk describe --json query bounds` 只读取一条命令。
 
 ## 安装
 

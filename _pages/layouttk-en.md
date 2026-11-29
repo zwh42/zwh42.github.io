@@ -20,7 +20,7 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 
 [English manual](https://layouttk.readthedocs.io/en/stable/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
 
-**Stable release 0.3.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.3.0) · [PyPI](https://pypi.org/project/layouttk/0.3.0/) · [crates.io](https://crates.io/crates/layouttk/0.3.0)
+**Stable release 0.3.1** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.3.1) · [PyPI](https://pypi.org/project/layouttk/0.3.1/) · [crates.io](https://crates.io/crates/layouttk/0.3.1)
 
 | Task | Entry point |
 | --- | --- |
@@ -34,7 +34,7 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 
 Already have a layout? Start by extracting a layer and opening the result in KLayout. The guide shows which filename, top cell, and layer to replace. [Follow the extraction steps](https://layouttk.readthedocs.io/en/stable/command-line.html)
 
-Standalone archives include English and Simplified Chinese guides and an Agent Skill. Agents using internal models can run `layouttk --help` or `layouttk describe --json` to discover commands from the installed binary.
+Standalone archives include English and Simplified Chinese guides and an Agent Skill. Run `layouttk guide --lang en` for the built-in guide. Add `--help` after a command to see its example, units and output. Agents using internal models can request one command with `layouttk describe --json query bounds`.
 
 ## Install
 
