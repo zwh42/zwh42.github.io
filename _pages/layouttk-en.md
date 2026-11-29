@@ -38,7 +38,7 @@ cargo install layouttk --locked
 
 For offline installation, download the wheel for your platform and run `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` with CPython 3.11 or newer. Core layout operations require no third-party Python packages.
 
-Unpack the standalone CLI on Linux x86_64, Apple Silicon macOS, or Windows x64 and run it without a Python or Rust toolchain. The project Homebrew tap installs the same CLI on macOS arm64 and Linux x86_64.
+Unpack the standalone CLI on Linux x86_64, Apple Silicon macOS, or Windows x64 and run it without a Python or Rust toolchain. The static Linux x86_64 baseline needs no system glibc or AVX/AVX2. It was tested on Linux 3.2.0-4. The project Homebrew tap installs the same CLI on macOS arm64 and Linux x86_64.
 
 ```sh
 brew tap zwh42/layouttk https://github.com/zwh42/layouttk

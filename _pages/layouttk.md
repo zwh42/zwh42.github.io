@@ -43,7 +43,7 @@ Rust 项目可以运行 `cargo add layouttk` 添加依赖。需要交换 NumPy �
 
 使用 CPython 3.11 或更高版本时，可直接下载平台对应的 wheel，用 `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` 离线安装。核心版图操作无需第三方 Python 包。
 
-Linux x86_64、Apple Silicon macOS 和 Windows x64 均有独立 CLI，解压即可运行，无需 Python 或 Rust 工具链。macOS arm64 和 Linux x86_64 也可通过项目 Homebrew tap 安装。
+Linux x86_64、Apple Silicon macOS 和 Windows x64 均有独立 CLI，解压即可运行，无需 Python 或 Rust 工具链。Linux x86_64 静态 musl baseline 无需系统 glibc 或 AVX/AVX2，已在 Linux 3.2.0-4 内核上验证。macOS arm64 和 Linux x86_64 也可通过项目 Homebrew tap 安装。
 
 ```sh
 brew tap zwh42/layouttk https://github.com/zwh42/layouttk

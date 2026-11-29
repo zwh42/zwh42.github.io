@@ -14,7 +14,7 @@ Coordinates are integer database units. `dbu_nm` gives the length of one DBU in 
 
 - [layouttk 0.2.0 release notes, direct wheels and standalone CLI](https://github.com/zwh42/layouttk/releases/tag/v0.2.0): Python wheels for Linux x86_64, macOS arm64, and Windows x64. Install a downloaded wheel with `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl`.
 - [Python package 0.2.0](https://pypi.org/project/layouttk/0.2.0/): CPython wheels and source distribution.
-- [Standalone CLI archives and checksums](https://github.com/zwh42/layouttk/releases/tag/v0.2.0): Unpack and run on Linux x86_64, macOS arm64 or Windows x64. Python and Rust source archives are also attached. macOS arm64 and Linux x86_64 can use the project Homebrew tap.
+- [Standalone CLI archives and checksums](https://github.com/zwh42/layouttk/releases/tag/v0.2.0): Unpack and run on Linux x86_64, macOS arm64 or Windows x64. The static x86_64 Linux baseline requires no system glibc or AVX/AVX2 and was tested on Linux 3.2.0-4. Python and Rust source archives are also attached. macOS arm64 and Linux x86_64 can use the project Homebrew tap.
 - [Rust crate and CLI 0.2.0](https://crates.io/crates/layouttk/0.2.0): Rust package and CLI installation.
 - [Versioned Rust API](https://docs.rs/layouttk/0.2.0/layouttk/): API for the released crate.
 
