@@ -10,15 +10,22 @@ sitemap:
 
 Coordinates are integer database units. `dbu_nm` gives the length of one DBU in nanometres. Layer selectors are `(layer, datatype)`. A Python `Cell.region()` query returns placed filled material. `PolygonBatch.from_layout()` exports local stored polygons. Use the target encoder's diagnostics before format conversion and verify geometry and metadata after reading back the output.
 
+## Stable release
+
+- [layouttk 0.2.0 release notes](https://github.com/zwh42/layouttk/releases/tag/v0.2.0): Bilingual changes and published packages.
+- [Python package 0.2.0](https://pypi.org/project/layouttk/0.2.0/): CPython wheels and source distribution.
+- [Rust crate and CLI 0.2.0](https://crates.io/crates/layouttk/0.2.0): Rust package and CLI installation.
+- [Versioned Rust API](https://docs.rs/layouttk/0.2.0/layouttk/): API for the released crate.
+
 ## Start here
 
 - [Project and installation](https://zwh42.github.io/layouttk/): Python and CLI examples with expected dimensions.
 - [English project homepage](https://zwh42.github.io/layouttk/en/): Installation and file commands.
-- [Silicon photonics](https://layouttk.readthedocs.io/page/silicon-photonics.html): Optical ports, curve sampling, and simulator handoff.
-- [Simplified Chinese manual](https://layouttk.readthedocs.io/en/latest/zh-CN/): Chinese CLI and Python reference, migration, interoperability, and raster guides.
-- [Getting started](https://layouttk.readthedocs.io/page/getting-started.html): Create both formats and check them in KLayout.
-- [Command line](https://layouttk.readthedocs.io/page/command-line.html): Inventory, extract layers, verify files and clip windows.
-- [Python API](https://layouttk.readthedocs.io/page/python-api.html): Signatures, coordinate grids and data ownership.
-- [Python workflows](https://layouttk.readthedocs.io/page/python-workflows.html): Recursive geometry, KLayout checks and NumPy/PyTorch exchange.
-- [gdspy migration](https://layouttk.readthedocs.io/page/gdspy-coverage.html): Map existing scripts to layouttk operations.
+- [Silicon photonics](https://layouttk.readthedocs.io/en/stable/silicon-photonics.html): Optical ports, curve sampling, and simulator handoff.
+- [Simplified Chinese manual](https://layouttk.readthedocs.io/en/stable/zh-CN/): Chinese CLI and Python reference, migration, interoperability, and raster guides.
+- [Getting started](https://layouttk.readthedocs.io/en/stable/getting-started.html): Create both formats and check them in KLayout.
+- [Command line](https://layouttk.readthedocs.io/en/stable/command-line.html): Inventory, extract layers, verify files and clip windows.
+- [Python API](https://layouttk.readthedocs.io/en/stable/python-api.html): Signatures, coordinate grids and data ownership.
+- [Python workflows](https://layouttk.readthedocs.io/en/stable/python-workflows.html): Recursive geometry, KLayout checks and NumPy/PyTorch exchange.
+- [gdspy migration](https://layouttk.readthedocs.io/en/stable/gdspy-coverage.html): Map existing scripts to layouttk operations.
 - [Source repository](https://github.com/zwh42/layouttk): Source, releases, tests and issue tracker.

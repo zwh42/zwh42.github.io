@@ -18,7 +18,9 @@ software:
 
 从 GDSII 或 OASIS 文件提取指定图层、核对交付版本，或从大文件裁出窗口。Python、Rust 和 CLI 共用整数 DBU 内核，可在无显示环境和 CI 运行。
 
-[中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [GitHub](https://github.com/zwh42/layouttk) · [PyPI](https://pypi.org/project/layouttk/) · [crates.io](https://crates.io/crates/layouttk)
+[中文文档](https://layouttk.readthedocs.io/en/stable/zh-CN/) · [English](/layouttk/en/) · [GitHub 源码](https://github.com/zwh42/layouttk)
+
+**当前稳定版 0.2.0** · [双语发布说明](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
 
 | 任务 | 入口 |
 | --- | --- |
@@ -72,7 +74,7 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 `7/0` 表示图层 7、datatype 0。`extract` 保留 `TOP` 引用的单元。`check` 输出目标格式能否编码该版图及具体诊断。转换 OASIS 到 GDSII 时，命名属性、原生圆或不规则重复可能需要先显式调整表示方式。
 
-[命令行参考](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/zh-CN/python-api.html)
+[命令行参考](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/zh-CN/python-api.html)
 
 ## 从 gdspy、gdstk 或 KLayout 开始
 
@@ -80,8 +82,8 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 | --- | --- |
 | gdspy | `GdsLibrary`、单元引用和几何操作可按工作流迁移。把用户单位中的坐标换算为整数 DBU，再核对放置后的轮廓。[gdspy 迁移对照](https://github.com/zwh42/layouttk/blob/main/docs/gdspy-coverage.md) |
 | gdstk | 用 GDSII 或 OASIS 交换数据。gdstk 常用用户单位绘图，layouttk 可用 `dbu_nm` 表示一个 DBU 的物理长度。导出后核对层级、重复和属性。 |
-| KLayout | 用 `klayout.db` 读回结果并对递归几何做异或比较。KLayout 的 `dbu` 以 µm 表示，layouttk 的 `dbu_nm` 以 nm 表示。[KLayout 验证示例](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html) |
+| KLayout | 用 `klayout.db` 读回结果并对递归几何做异或比较。KLayout 的 `dbu` 以 µm 表示，layouttk 的 `dbu_nm` 以 nm 表示。[KLayout 验证示例](https://layouttk.readthedocs.io/en/stable/zh-CN/interoperability.html) |
 
-硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)。
+硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/stable/zh-CN/silicon-photonics.html)。
 
 项目采用 [Boost Software License 1.0](https://spdx.org/licenses/BSL-1.0.html)。[AI 与自动化工具文档索引](/layouttk/llms.txt)

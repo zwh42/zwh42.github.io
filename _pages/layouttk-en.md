@@ -18,7 +18,9 @@ software:
 
 Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rust crate, or headless CLI. Select layer/datatype pairs during decoding and clip windows directly from a file.
 
-[English manual](https://layouttk.readthedocs.io/) · [简体中文](/layouttk/) · [GitHub](https://github.com/zwh42/layouttk) · [PyPI](https://pypi.org/project/layouttk/) · [crates.io](https://crates.io/crates/layouttk)
+[English manual](https://layouttk.readthedocs.io/en/stable/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
+
+**Stable release 0.2.0** · [Release notes](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
 
 | Task | Entry point |
 | --- | --- |
@@ -65,4 +67,4 @@ layouttk verify pad.gds metal.gds
 layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 ```
 
-[CLI reference](https://layouttk.readthedocs.io/en/latest/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/latest/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)
+[CLI reference](https://layouttk.readthedocs.io/en/stable/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/stable/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)
