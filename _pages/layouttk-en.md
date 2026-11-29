@@ -1,0 +1,68 @@
+---
+title: GDSII and OASIS Layout Toolkit · layouttk
+lang: en
+alternates:
+  zh-CN: /layouttk/
+  en: /layouttk/en/
+  x-default: /layouttk/
+layout: menu-page
+permalink: /layouttk/en/
+prose: true
+description: "Extract GDSII and OASIS layers, verify layout handoffs, and clip large files with the open-source layouttk Python library, Rust crate, and headless CLI."
+software:
+  name: layouttk
+  repository: https://github.com/zwh42/layouttk
+  license: https://spdx.org/licenses/BSL-1.0.html
+  languages: [Python, Rust]
+---
+
+Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rust crate, or headless CLI. Select layer/datatype pairs during decoding and clip windows directly from a file.
+
+[English manual](https://layouttk.readthedocs.io/) · [简体中文](/layouttk/) · [GitHub](https://github.com/zwh42/layouttk) · [PyPI](https://pypi.org/project/layouttk/) · [crates.io](https://crates.io/crates/layouttk)
+
+| Task | Entry point |
+| --- | --- |
+| Scan cell, layer and repetition counts | `layouttk inventory` |
+| Extract multiple layers and keep dependencies | `layouttk extract --layer …` |
+| Compare stored records and placed geometry | `layouttk verify` |
+| Export selected windows | `layouttk clip`, `Layout.clip_file()` |
+
+## Install
+
+```sh
+python -m pip install layouttk
+cargo install layouttk --locked
+```
+
+## Create both formats on a 1 nm grid
+
+The rectangle measures 1 by 0.5 micrometres and starts at (2, 3) micrometres. Open either output in KLayout to check the dimensions.
+
+```python
+from layouttk import Layer, Layout, Region
+
+layout = Layout("MASK", dbu_nm=1)
+metal = Layer(7, 0)
+pad = layout.add_cell("PAD")
+pad.add_region(Region.box((0, 0), (1000, 500)), layer=metal)
+layout.add_cell("TOP").add_reference(pad, (2000, 3000))
+
+for filename in ("pad.gds", "pad.oas"):
+    layout.write(filename)
+    restored = Layout.read(filename)
+    expected = Region.box((2000, 3000), (3000, 3500))
+    assert not (restored.cell("TOP").region(metal) ^ expected)
+```
+
+## Extract, verify and clip
+
+```sh
+layouttk inventory pad.oas
+layouttk extract pad.oas metal.oas --top TOP --layer 7/0
+layouttk check metal.oas --to gds --json
+layouttk convert metal.oas metal.gds
+layouttk verify pad.gds metal.gds
+layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
+```
+
+[CLI reference](https://layouttk.readthedocs.io/en/latest/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/latest/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)

@@ -8,14 +8,16 @@ sitemap:
 
 > layouttk is an open-source Python and Rust toolkit and command-line tool for reading, writing, extracting, and validating hierarchical GDSII and OASIS layouts.
 
-Coordinates are integer database units. `dbu_meters` is the length of one DBU in meters. Layer selectors are `(layer, datatype)`. A Python `Cell.region()` query returns placed filled material. `PolygonBatch.from_layout()` exports local stored polygons. Use the target encoder's diagnostics before format conversion and verify geometry and metadata after reading back the output.
+Coordinates are integer database units. `dbu_nm` gives the length of one DBU in nanometres. Layer selectors are `(layer, datatype)`. A Python `Cell.region()` query returns placed filled material. `PolygonBatch.from_layout()` exports local stored polygons. Use the target encoder's diagnostics before format conversion and verify geometry and metadata after reading back the output.
 
 ## Start here
 
 - [Project and installation](https://zwh42.github.io/layouttk/): Python and CLI examples with expected dimensions.
+- [English project homepage](https://zwh42.github.io/layouttk/en/): Installation and file commands.
+- [Silicon photonics](https://layouttk.readthedocs.io/page/silicon-photonics.html): Optical ports, curve sampling, and simulator handoff.
 - [Simplified Chinese manual](https://layouttk.readthedocs.io/en/latest/zh-CN/): Chinese CLI and Python reference, migration, interoperability, and raster guides.
 - [Getting started](https://layouttk.readthedocs.io/page/getting-started.html): Create both formats and check them in KLayout.
-- [Command line](https://layouttk.readthedocs.io/page/command-line.html): Inspect, extract layers and check format conversion.
+- [Command line](https://layouttk.readthedocs.io/page/command-line.html): Inventory, extract layers, verify files and clip windows.
 - [Python API](https://layouttk.readthedocs.io/page/python-api.html): Signatures, coordinate grids and data ownership.
 - [Python workflows](https://layouttk.readthedocs.io/page/python-workflows.html): Recursive geometry, KLayout checks and NumPy/PyTorch exchange.
 - [gdspy migration](https://layouttk.readthedocs.io/page/gdspy-coverage.html): Map existing scripts to layouttk operations.

@@ -1,9 +1,14 @@
 ---
-title: layouttk · GDSII 与 OASIS 版图工具
+title: GDSII 与 OASIS 版图工具 · layouttk
+lang: zh-CN
+alternates:
+  zh-CN: /layouttk/
+  en: /layouttk/en/
+  x-default: /layouttk/
 layout: menu-page
 permalink: /layouttk/
 prose: true
-description: "layouttk 是开源的 GDSII 和 OASIS 版图工具。用 Python、Rust 或命令行生成、提取和转换层级版图，并在 KLayout 中验证。"
+description: "用 layouttk 从 GDSII、OASIS 提取指定图层、核对版图差异或裁出窗口。提供 Python、Rust 和无 GUI 命令行。"
 software:
   name: layouttk
   repository: https://github.com/zwh42/layouttk
@@ -11,11 +16,16 @@ software:
   languages: [Python, Rust]
 ---
 
-layouttk 是开源的 GDSII 和 OASIS 版图库。它按整数数据库单位（DBU）保存坐标，支持在读取时筛选图层，并在提取顶层单元时保留其依赖。Python、Rust 与命令行使用同一个 Rust 内核，可在服务器和 CI 中运行。
+从 GDSII 或 OASIS 文件提取指定图层、核对交付版本，或从大文件裁出窗口。Python、Rust 和 CLI 共用整数 DBU 内核，可在无显示环境和 CI 运行。
 
-<p lang="en">layouttk is an open-source Python and Rust toolkit for hierarchical GDSII and OASIS layouts. It supports layer and cell extraction, format preflight and conversion, and per-layer geometry comparison.</p>
+[中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [GitHub](https://github.com/zwh42/layouttk) · [PyPI](https://pypi.org/project/layouttk/) · [crates.io](https://crates.io/crates/layouttk)
 
-[中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English docs](https://layouttk.readthedocs.io/) · [GitHub 源码](https://github.com/zwh42/layouttk) · [PyPI](https://pypi.org/project/layouttk/) · [crates.io](https://crates.io/crates/layouttk)
+| 任务 | 入口 |
+| --- | --- |
+| 扫描单元与图层清单 | `layouttk inventory` |
+| 从文件提取多个层及依赖 | `layouttk extract --layer …` |
+| 核对层级、文字和放置几何 | `layouttk verify` |
+| 导出指定窗口 | `layouttk clip`、`Layout.clip_file()` |
 
 ## 安装
 
@@ -36,7 +46,7 @@ Rust 项目可以运行 `cargo add layouttk` 添加依赖。需要交换 NumPy �
 ```python
 from layouttk import Layer, Layout, Region
 
-layout = Layout("MASK", dbu_meters=1e-9)
+layout = Layout("MASK", dbu_nm=1)
 metal = Layer(7, 0)
 pad = layout.add_cell("PAD")
 pad.add_region(Region.box((0, 0), (1000, 500)), layer=metal)
@@ -49,13 +59,15 @@ for filename in ("pad.gds", "pad.oas"):
     assert not (restored.cell("TOP").region(metal) ^ expected)
 ```
 
-## 提取图层与转换格式
+## 筛层、核验与裁片
 
 ```sh
-layouttk inspect pad.oas
+layouttk inventory pad.oas
 layouttk extract pad.oas metal.oas --top TOP --layer 7/0
 layouttk check metal.oas --to gds --json
 layouttk convert metal.oas metal.gds
+layouttk verify pad.gds metal.gds
+layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 ```
 
 `7/0` 表示图层 7、datatype 0。`extract` 保留 `TOP` 引用的单元。`check` 输出目标格式能否编码该版图及具体诊断。转换 OASIS 到 GDSII 时，命名属性、原生圆或不规则重复可能需要先显式调整表示方式。
@@ -67,7 +79,9 @@ layouttk convert metal.oas metal.gds
 | 现有工具 | 接入 layouttk 时先检查什么 |
 | --- | --- |
 | gdspy | `GdsLibrary`、单元引用和几何操作可按工作流迁移。把用户单位中的坐标换算为整数 DBU，再核对放置后的轮廓。[gdspy 迁移对照](https://github.com/zwh42/layouttk/blob/main/docs/gdspy-coverage.md) |
-| gdstk | 用 GDSII 或 OASIS 交换数据。gdstk 常用用户单位绘图，layouttk 以 `dbu_meters` 表示一个 DBU 的物理长度。导出后核对层级、重复和属性。 |
-| KLayout | 用 `klayout.db` 读回结果并对递归几何做异或比较。KLayout 的 `dbu` 以 µm 表示，layouttk 的 `dbu_meters` 以 m 表示。[KLayout 验证示例](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html) |
+| gdstk | 用 GDSII 或 OASIS 交换数据。gdstk 常用用户单位绘图，layouttk 可用 `dbu_nm` 表示一个 DBU 的物理长度。导出后核对层级、重复和属性。 |
+| KLayout | 用 `klayout.db` 读回结果并对递归几何做异或比较。KLayout 的 `dbu` 以 µm 表示，layouttk 的 `dbu_nm` 以 nm 表示。[KLayout 验证示例](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html) |
+
+硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)。
 
 项目采用 [Boost Software License 1.0](https://spdx.org/licenses/BSL-1.0.html)。[AI 与自动化工具文档索引](/layouttk/llms.txt)
