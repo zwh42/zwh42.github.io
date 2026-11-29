@@ -12,6 +12,17 @@
   "name": {{ seo_title | jsonify }},
   "description": {{ seo_description | jsonify }},
   "inLanguage": {{ page.lang | default: site.lang | default: 'zh-CN' | jsonify }},
+  {% if page.software %}
+  "mainEntity": {
+    "@type": "SoftwareSourceCode",
+    "@id": {{ seo_url | append: '#software' | jsonify }},
+    "name": {{ page.software.name | jsonify }},
+    "url": {{ seo_url | jsonify }},
+    "codeRepository": {{ page.software.repository | jsonify }},
+    "license": {{ page.software.license | jsonify }},
+    "programmingLanguage": {{ page.software.languages | jsonify }}
+  },
+  {% endif %}
   {% if page.layout == 'post' %}
   "headline": {{ seo_title | jsonify }},
   "mainEntityOfPage": {{ seo_url | jsonify }},

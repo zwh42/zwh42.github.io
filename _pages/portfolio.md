@@ -2,8 +2,12 @@
 title: 工具
 layout: menu-page
 permalink: /portfolio/
-description: "KLayout 的 Python 宏与版图处理代码。"
+description: "layouttk 的 GDSII 与 OASIS 版图工具，以及 KLayout 的 Python 宏。"
 ---
+
+## [layouttk](/layouttk/)
+
+用 Python、Rust 或命令行读写 GDSII 与 OASIS，按图层和顶层单元提取版图。项目页包含安装命令、转换示例和 gdspy、gdstk、KLayout 迁移入口。
 
 ## KLayout-PyMacros
 

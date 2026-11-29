@@ -15,6 +15,17 @@ description: "泥上偶然留指爪，鸿飞那复计东西。"
 </section>
 {% endif %}
 {% endif %}
+{% if paginator.page == 1 %}
+<section class="writing-section" aria-labelledby="project-title">
+  <h2 class="section-heading" id="project-title"><span class="section-prefix" aria-hidden="true">//</span> 开源项目<span class="section-rule" aria-hidden="true"></span></h2>
+  <ul class="entry-list">
+    <li class="entry">
+      <h3><a href="{{ '/layouttk/' | relative_url }}">layouttk · GDSII / OASIS 版图工具</a></h3>
+      <p>通过 Python、Rust 或命令行生成版图、按层提取并保留单元层级，或检查 GDSII 与 OASIS 的转换结果。</p>
+    </li>
+  </ul>
+</section>
+{% endif %}
 <section class="writing-section" id="writing" aria-labelledby="writing-title">
   <h2 class="section-heading" id="writing-title"><span class="section-prefix" aria-hidden="true">//</span> {% if paginator.page == 1 %}最近文章{% else %}文章{% endif %}<span class="section-rule" aria-hidden="true"></span><a class="section-link" href="{{ '/categories/' | relative_url }}">全部 {{ site.posts.size }} 篇 →</a></h2>
   <ol class="entry-list" start="{% if paginator.page == 1 %}1{% else %}{{ paginator.page | minus: 1 | times: site.paginate }}{% endif %}">

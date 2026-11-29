@@ -66,7 +66,7 @@ end
 end
 puts "PASS: #{posts.size} posts, #{categories.size} categories, #{tags.size} tags; counts, groups and timelines agree"
 
-routes = ['/', '/categories/', '/archive/', '/blog/', '/tags/', '/tag/', '/category/', '/about/', '/portfolio/', '/404.html']
+routes = ['/', '/categories/', '/archive/', '/blog/', '/tags/', '/tag/', '/category/', '/about/', '/portfolio/', '/layouttk/', '/404.html']
 home_pages = Dir[File.join(root, 'page*/index.html')]
 routes += home_pages.map { |path| path.delete_prefix(root).delete_suffix('index.html') }
 routes += posts.map { |post| post['url'] }
@@ -90,6 +90,14 @@ routes.each do |route|
   end
 end
 puts "PASS: #{routes.size} pages share the design; #{link_count} local links/assets resolve"
+
+project_url = 'https://zwh42.github.io/layouttk/'
+project = Nokogiri::HTML(File.read(File.join(root, 'layouttk/index.html')))
+schema = JSON.parse(project.at_css('script[type="application/ld+json"]').text)
+check(project.at_css('link[rel="canonical"]')['href'] == project_url, 'layouttk canonical URL')
+check(schema.dig('mainEntity', '@type') == 'SoftwareSourceCode', 'layouttk software structured data')
+sitemap = Nokogiri::XML(File.read(File.join(root, 'sitemap.xml')))
+check(sitemap.xpath('//xmlns:loc').count { |loc| loc.text == project_url } == 1, 'layouttk is listed in the sitemap')
 
 image_manifest = JSON.parse(File.read(File.join(source, 'assets/images/references/SOURCES.json')))
 image_sources = image_manifest.to_h do |entry|
