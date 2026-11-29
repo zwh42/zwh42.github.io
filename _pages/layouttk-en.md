@@ -34,6 +34,8 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 
 Already have a layout? Start by extracting a layer and opening the result in KLayout. The guide shows which filename, top cell, and layer to replace. [Follow the extraction steps](https://layouttk.readthedocs.io/en/stable/command-line.html)
 
+Practice with a synthetic layout on layouttk 0.3.1. The offline examples cover layer delivery, photonics window clipping, and delivery verification. Each includes a prompt for an internal agent, commands to copy, and expected results. After unpacking, open `layouttk/references/workflows.en.md`. [Download the offline examples](/assets/files/layouttk-agent-examples.zip)
+
 Standalone archives include English and Simplified Chinese guides and an Agent Skill. Run `layouttk guide --lang en` for the built-in guide. Add `--help` after a command to see its example, units and output. Agents using internal models can request one command with `layouttk describe --json query bounds`.
 
 ## Install
