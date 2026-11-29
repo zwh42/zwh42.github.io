@@ -2,6 +2,7 @@
 title: layouttk · GDSII 与 OASIS 版图工具
 layout: menu-page
 permalink: /layouttk/
+prose: true
 description: "layouttk 是开源的 GDSII 和 OASIS 版图工具。用 Python、Rust 或命令行生成、提取和转换层级版图，并在 KLayout 中验证。"
 software:
   name: layouttk
@@ -12,7 +13,7 @@ software:
 
 layouttk 是开源的 GDSII 和 OASIS 版图库。它按整数数据库单位（DBU）保存坐标，支持在读取时筛选图层，并在提取顶层单元时保留其依赖。Python、Rust 与命令行使用同一个 Rust 内核，可在服务器和 CI 中运行。
 
-layouttk is an open-source Python and Rust toolkit for hierarchical GDSII and OASIS layouts. It supports layer and cell extraction, format preflight and conversion, and per-layer geometry comparison.
+<p lang="en">layouttk is an open-source Python and Rust toolkit for hierarchical GDSII and OASIS layouts. It supports layer and cell extraction, format preflight and conversion, and per-layer geometry comparison.</p>
 
 [项目文档](https://layouttk.readthedocs.io/) · [GitHub 源码](https://github.com/zwh42/layouttk) · [PyPI](https://pypi.org/project/layouttk/) · [crates.io](https://crates.io/crates/layouttk)
 
