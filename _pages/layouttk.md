@@ -8,7 +8,7 @@ alternates:
 layout: menu-page
 permalink: /layouttk/
 prose: true
-description: "用 layouttk 从 GDSII、OASIS 提取指定图层、核对版图差异或裁出窗口。提供 Python、Rust 和无 GUI 命令行。"
+description: "在内网用 layouttk 处理 GDSII、OASIS 版图，提取图层、做布尔运算、裁片并核对结果。提供 Python、Rust 和独立 CLI。"
 software:
   name: layouttk
   repository: https://github.com/zwh42/layouttk
@@ -20,7 +20,7 @@ software:
 
 [中文文档](https://layouttk.readthedocs.io/en/stable/zh-CN/) · [English](/layouttk/en/) · [GitHub 源码](https://github.com/zwh42/layouttk)
 
-**当前稳定版 0.2.0** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
+**当前稳定版 0.3.0** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.3.0) · [PyPI](https://pypi.org/project/layouttk/0.3.0/) · [crates.io](https://crates.io/crates/layouttk/0.3.0)
 
 | 任务 | 入口 |
 | --- | --- |
@@ -28,6 +28,13 @@ software:
 | 从文件提取多个层及依赖 | `layouttk extract --layer …` |
 | 核对层级、文字和放置几何 | `layouttk verify` |
 | 导出指定窗口 | `layouttk clip`、`Layout.clip_file()` |
+| 合并、相交或相减两层 | `layouttk boolean` |
+| 查询或批量修改单元与图层 | `layouttk query`、`layouttk edit` |
+| 写出 PNG、SVG 或离线 HTML | `layouttk raster`、`layouttk view` |
+
+手上已有版图时，可先从文件提取一层并用 KLayout 打开结果。入门说明列出要替换的文件名、顶层和图层号。[按步骤抽层](https://layouttk.readthedocs.io/en/stable/zh-CN/command-line.html)
+
+内网部署时，解压包中有简体中文和英文指南、Agent Skill 和可执行文件。使用内部大模型的 Agent 可直接运行 `layouttk --help` 或 `layouttk describe --json` 查询本机命令。
 
 ## 安装
 

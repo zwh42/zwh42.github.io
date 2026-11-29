@@ -8,7 +8,7 @@ alternates:
 layout: menu-page
 permalink: /layouttk/en/
 prose: true
-description: "Extract GDSII and OASIS layers, verify layout handoffs, and clip large files with the open-source layouttk Python library, Rust crate, and headless CLI."
+description: "Extract GDSII and OASIS layers, run polygon Booleans, clip windows, and verify layout handoffs with layouttk for Python, Rust, and offline command lines."
 software:
   name: layouttk
   repository: https://github.com/zwh42/layouttk
@@ -20,7 +20,7 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 
 [English manual](https://layouttk.readthedocs.io/en/stable/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
 
-**Stable release 0.2.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/layouttk/0.2.0/) · [crates.io](https://crates.io/crates/layouttk/0.2.0)
+**Stable release 0.3.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.3.0) · [PyPI](https://pypi.org/project/layouttk/0.3.0/) · [crates.io](https://crates.io/crates/layouttk/0.3.0)
 
 | Task | Entry point |
 | --- | --- |
@@ -28,6 +28,13 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 | Extract multiple layers and keep dependencies | `layouttk extract --layer …` |
 | Compare stored records and placed geometry | `layouttk verify` |
 | Export selected windows | `layouttk clip`, `Layout.clip_file()` |
+| Combine or subtract placed layers | `layouttk boolean` |
+| Find or edit cells and layers | `layouttk query`, `layouttk edit` |
+| Write PNG, SVG or offline HTML | `layouttk raster`, `layouttk view` |
+
+Already have a layout? Start by extracting a layer and opening the result in KLayout. The guide shows which filename, top cell, and layer to replace. [Follow the extraction steps](https://layouttk.readthedocs.io/en/stable/command-line.html)
+
+Standalone archives include English and Simplified Chinese guides and an Agent Skill. Agents using internal models can run `layouttk --help` or `layouttk describe --json` to discover commands from the installed binary.
 
 ## Install
 
