@@ -66,7 +66,7 @@ end
 end
 puts "PASS: #{posts.size} posts, #{categories.size} categories, #{tags.size} tags; counts, groups and timelines agree"
 
-routes = ['/', '/categories/', '/archive/', '/blog/', '/tags/', '/tag/', '/category/', '/about/', '/portfolio/', '/layouttk/', '/404.html']
+routes = ['/', '/categories/', '/archive/', '/blog/', '/tags/', '/tag/', '/category/', '/about/', '/portfolio/', '/layouttk/', '/layouttk/en/', '/404.html']
 home_pages = Dir[File.join(root, 'page*/index.html')]
 routes += home_pages.map { |path| path.delete_prefix(root).delete_suffix('index.html') }
 routes += posts.map { |post| post['url'] }
@@ -91,13 +91,33 @@ routes.each do |route|
 end
 puts "PASS: #{routes.size} pages share the design; #{link_count} local links/assets resolve"
 
-project_url = 'https://zwh42.github.io/layouttk/'
-project = Nokogiri::HTML(File.read(File.join(root, 'layouttk/index.html')))
-schema = JSON.parse(project.at_css('script[type="application/ld+json"]').text)
-check(project.at_css('link[rel="canonical"]')['href'] == project_url, 'layouttk canonical URL')
-check(schema.dig('mainEntity', '@type') == 'SoftwareSourceCode', 'layouttk software structured data')
+site_url = 'https://zwh42.github.io'
+project_routes = { 'zh-CN' => '/layouttk/', 'en' => '/layouttk/en/' }
+project_url = site_url + project_routes.fetch('zh-CN')
+alternates = project_routes.transform_values { |route| site_url + route }.merge('x-default' => project_url)
 sitemap = Nokogiri::XML(File.read(File.join(root, 'sitemap.xml')))
-check(sitemap.xpath('//xmlns:loc').count { |loc| loc.text == project_url } == 1, 'layouttk is listed in the sitemap')
+descriptions = project_routes.map do |lang, route|
+  url = site_url + route
+  project = Nokogiri::HTML(File.read(File.join(root, route, 'index.html')))
+  check(project.at_css('html')['lang'] == lang, "layouttk document language on #{route}")
+  check(project.css('link[rel=canonical]').map { |link| link['href'] } == [url], "layouttk canonical URL on #{route}")
+  language_links = project.css('link[rel=alternate][hreflang]')
+  check(language_links.size == alternates.size, "layouttk alternate link count on #{route}")
+  check(language_links.to_h { |link| [link['hreflang'], link['href']] } == alternates, "layouttk alternate URLs on #{route}")
+  check(sitemap.xpath('//xmlns:loc').count { |loc| loc.text == url } == 1, "layouttk sitemap entry on #{route}")
+  title = project.at_css('title').text
+  check(title.include?('GDSII') && title.include?('OASIS'), "layouttk search title on #{route}")
+  check(project.at_css('meta[property="og:title"]')['content'] == title, "layouttk share title on #{route}")
+  image = URI(project.at_css('meta[property="og:image"]')['content'])
+  check(image.path == '/assets/img/layouttk/openebl-mzi.png' && File.file?(File.join(root, image.path)), "layouttk share image on #{route}")
+  schema = JSON.parse(project.at_css('script[type="application/ld+json"]').text)
+  check(schema.dig('mainEntity', '@type') == 'SoftwareSourceCode', "layouttk structured data on #{route}")
+  check(schema.dig('mainEntity', '@id') == project_url + '#software', "shared layouttk software identity on #{route}")
+  check(schema['inLanguage'] == lang, "layouttk structured data language on #{route}")
+  project.at_css('meta[name=description]')['content']
+end
+check(descriptions.all? { |description| description.include?('GDSII') && description.include?('OASIS') } &&
+      descriptions.uniq.size == project_routes.size, 'layouttk has a distinct search description in each language')
 
 image_manifest = JSON.parse(File.read(File.join(source, 'assets/images/references/SOURCES.json')))
 image_sources = image_manifest.to_h do |entry|

@@ -1,9 +1,10 @@
-{% assign seo_title = page.title | default: site.title %}
+{% assign seo_title = page.seo_title | default: page.title | default: site.title %}
 {% assign seo_description = page.description | default: site.description %}
 {% assign seo_url = page.url | absolute_url %}
 {% assign seo_author = page.author | default: site.author %}
 {% assign seo_image_name = page.img | default: site.default_post_image %}
 {% assign seo_image = '/assets/img/' | append: seo_image_name | absolute_url %}
+{% assign seo_image_alt = page.image_alt | default: seo_title %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -13,11 +14,15 @@
   "description": {{ seo_description | jsonify }},
   "inLanguage": {{ page.lang | default: site.lang | default: 'zh-CN' | jsonify }},
   {% if page.software %}
+  {% assign software_url = page.software.url | default: page.url | absolute_url %}
   "mainEntity": {
     "@type": "SoftwareSourceCode",
-    "@id": {{ seo_url | append: '#software' | jsonify }},
+    "@id": {{ software_url | append: '#software' | jsonify }},
     "name": {{ page.software.name | jsonify }},
-    "url": {{ seo_url | jsonify }},
+    "url": {{ software_url | jsonify }},
+    {% if page.software.version %}
+    "version": {{ page.software.version | jsonify }},
+    {% endif %}
     "codeRepository": {{ page.software.repository | jsonify }},
     "license": {{ page.software.license | jsonify }},
     "programmingLanguage": {{ page.software.languages | jsonify }}
@@ -39,7 +44,7 @@
 <meta property="og:title" content="{{ seo_title | escape }}">
 <meta property="og:description" content="{{ seo_description | escape }}">
 <meta property="og:image" content="{{ seo_image | escape }}">
-<meta property="og:image:alt" content="{{ seo_title | escape }}">
+<meta property="og:image:alt" content="{{ seo_image_alt | escape }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 {% if page.layout == 'post' %}
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
@@ -50,3 +55,4 @@
 <meta name="twitter:title" content="{{ seo_title | escape }}">
 <meta name="twitter:description" content="{{ seo_description | truncate: 200 | escape }}">
 <meta name="twitter:image" content="{{ seo_image | escape }}">
+{% if page.image_alt %}<meta name="twitter:image:alt" content="{{ seo_image_alt | escape }}">{% endif %}

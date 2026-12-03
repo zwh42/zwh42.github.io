@@ -8,9 +8,16 @@ alternates:
 layout: menu-page
 permalink: /layouttk/en/
 prose: true
-description: "Extract, convert and verify GDSII and OASIS layouts. Explore SKY130, ASAP7 and SiEPIC photonics examples, with migration help for gdspy, gdstk and KLayout."
+seo_title: "GDSII and OASIS Tools for Python and CLI | layouttk"
+description: "Extract layers, convert GDSII and OASIS, and clip large layouts while retaining cell hierarchy. Run layouttk examples in Python or with the standalone CLI."
+img: layouttk/openebl-mzi.png
+image_alt: "SiEPIC openEBL MZI photonics layout rendered from OASIS with layouttk"
+sitemap:
+  lastmod: 2026-12-03
 software:
   name: layouttk
+  url: /layouttk/
+  version: "0.5.0"
   repository: https://github.com/zwh42/layouttk
   license: https://spdx.org/licenses/MIT.html
   languages: [Python, Rust]
@@ -18,11 +25,11 @@ software:
 
 Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rust crate, or headless CLI. Select layer/datatype pairs during decoding and clip windows directly from a file.
 
-[English manual](https://layouttk.readthedocs.io/en/stable/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
+[English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
 
-Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics. For existing scripts, compare units, layers and cell hierarchies. [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/stable/gallery.html) · [gdspy, gdstk and KLayout migration guide](https://layouttk.readthedocs.io/en/stable/interoperability.html)
+Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics. For existing scripts, compare units, layers and cell hierarchies. [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/latest/gallery.html) · [gdspy, gdstk and KLayout migration guide](https://layouttk.readthedocs.io/en/latest/interoperability.html)
 
-Run the Python examples and compare your results with KLayout screenshots. Place cell arrays, rasterize waveguides, clip windows or edit layout coordinates with NumPy and PyTorch. [Illustrated Python workflows](https://layouttk.readthedocs.io/en/stable/python-visual-workflows.html)
+Run the Python examples and compare your results with KLayout screenshots. Place cell arrays, rasterize waveguides, clip windows or edit layout coordinates with NumPy and PyTorch. [Illustrated Python workflows](https://layouttk.readthedocs.io/en/latest/python-visual-workflows.html)
 
 **Stable release 0.5.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [PyPI](https://pypi.org/project/layouttk/0.5.0/) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
 
@@ -37,9 +44,9 @@ Run the Python examples and compare your results with KLayout screenshots. Place
 | Find or edit cells and layers | `layouttk query`, `layouttk edit` |
 | Write PNG, SVG or offline HTML | `layouttk raster`, `layouttk view` |
 
-Already have a layout? Start by extracting a layer and opening the result in KLayout. The guide shows which filename, top cell, and layer to replace. [Follow the extraction steps](https://layouttk.readthedocs.io/en/stable/command-line.html)
+Already have a layout? Start by extracting a layer and opening the result in KLayout. The guide shows which filename, top cell, and layer to replace. [Follow the extraction steps](https://layouttk.readthedocs.io/en/latest/command-line.html)
 
-The offline bundle contains sample layouts for layer delivery, photonics window clipping, and delivery verification. Unpack it and follow `layouttk/references/workflows.en.md` with layouttk 0.5.0, or run the bundled `layouttk/assets/batch.jsonl`. [Download the offline examples](/assets/files/layouttk-agent-examples.zip)
+The offline bundle includes layer extraction, photonics clipping, and delivery verification. Run `layouttk/assets/batch.jsonl`, then follow `layouttk/references/automation.md` to check which window retains a child reference. The Python reference includes a runnable compact mask array. [Download the offline examples](/assets/files/layouttk-agent-examples.zip)
 
 Standalone archives include English and Simplified Chinese guides and an Agent Skill. Run `layouttk guide --lang en` for the built-in guide. Add `--help` after a command to see its example, units and output. Agents using internal models can request one command with `layouttk describe --json query bounds`.
 
@@ -92,11 +99,11 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 Clipping produces flat geometry by default. Add `--keep-hierarchy` to preserve subcells and compact regular sub-arrays strictly inside the window. In the example above, enlarge the window to `1900,2900,3100,3600` and add the flag to retain the reference to `PAD` in `WIN_1`.
 
-[CLI reference](https://layouttk.readthedocs.io/en/stable/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/stable/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)
+[CLI reference](https://layouttk.readthedocs.io/en/latest/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/latest/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)
 
 ## Assemble a mask in Python
 
-Use `layouttk.shapes` to construct regions such as disks and rings, and `layouttk.templates` to place compact die arrays, alignment marks and verniers. The worked example reads back both GDSII and OASIS and checks cell dependencies, bounds and area. [Hierarchical mask workflow](https://layouttk.readthedocs.io/en/stable/python-workflows.html#build-a-hierarchical-mask-with-alignment-marks)
+Use `layouttk.shapes` to construct regions such as disks and rings, and `layouttk.templates` to place compact die arrays, alignment marks and verniers. The worked example reads back both GDSII and OASIS and checks cell dependencies, bounds and area. [Hierarchical mask workflow](https://layouttk.readthedocs.io/en/latest/python-workflows.html#build-a-hierarchical-mask-with-alignment-marks)
 
 ## Check a delivery with a JSONL batch
 
@@ -112,15 +119,15 @@ Use the `pad.oas` file from the quick start. Save these three lines as `job.json
 layouttk batch job.jsonl > results.jsonl
 ```
 
-Expect `ok`, `ok`, and `equal` in `results.jsonl`, with a request ID and source line on each row. A verification difference produces `different` and a batch exit code of 1. Use `--keep-going` to continue with later requests. For a single command, add `--format json` to get a versioned report. [CLI batch guide](https://layouttk.readthedocs.io/en/stable/command-line.html#run-a-sequence-of-commands)
+Expect `ok`, `ok`, and `equal` in `results.jsonl`, with a request ID and source line on each row. A verification difference produces `different` and a batch exit code of 1. Use `--keep-going` to continue with later requests. For a single command, add `--format json` to get a versioned report. [CLI batch guide](https://layouttk.readthedocs.io/en/latest/command-line.html#run-a-sequence-of-commands)
 
-In Python, `Layer(7, 0) + Layer(8, 0)` creates a `LayerSet` for `Layout.read(..., layers=...)`. Use `cell.region(layer)` to get placed filled geometry and `+` to take the geometric union of regions. [Python API](https://layouttk.readthedocs.io/en/stable/python-api.html)
+In Python, `Layer(7, 0) + Layer(8, 0)` creates a `LayerSet` for `Layout.read(..., layers=...)`. Use `cell.region(layer)` to get placed filled geometry and `+` to take the geometric union of regions. [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html)
 
 ## Generate OASIS and run agents on public layouts
 
 Build a four-instance OASIS array from an inverter in the ASU/Arm ASAP7 predictive 7 nm library. On a SiEPIC silicon-photonics submission, use Pi to render a 1210 × 820 PNG or OpenCode to write one bounding rectangle per placed shape, from 108 shapes on layer `1/0` to the new layer `900/0`. The examples include source files, commands, and expected results.
 
-[English examples and KLayout checks](https://layouttk.readthedocs.io/en/stable/public-layouts.html) · [Public test fixtures and licenses](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python and Ruby API mapping](https://layouttk.readthedocs.io/en/stable/python-api.html)
+[English examples and KLayout checks](https://layouttk.readthedocs.io/en/latest/public-layouts.html) · [Public test fixtures and licenses](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python and Ruby API mapping](https://layouttk.readthedocs.io/en/latest/python-api.html)
 
 ## Write OASIS from a NumPy array
 
