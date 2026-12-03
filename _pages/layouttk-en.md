@@ -8,11 +8,11 @@ alternates:
 layout: menu-page
 permalink: /layouttk/en/
 prose: true
-description: "Extract GDSII and OASIS layers, run polygon Booleans, clip windows, and verify layout handoffs with layouttk for Python, Rust, and offline command lines."
+description: "Extract, convert and verify GDSII and OASIS layouts. Explore SKY130, ASAP7 and SiEPIC photonics examples, with migration help for gdspy, gdstk and KLayout."
 software:
   name: layouttk
   repository: https://github.com/zwh42/layouttk
-  license: https://spdx.org/licenses/BSL-1.0.html
+  license: https://spdx.org/licenses/MIT.html
   languages: [Python, Rust]
 ---
 
@@ -20,21 +20,26 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 
 [English manual](https://layouttk.readthedocs.io/en/stable/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
 
-**Stable release 0.4.1** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.4.1) · [PyPI](https://pypi.org/project/layouttk/0.4.1/) · [crates.io](https://crates.io/crates/layouttk/0.4.1)
+Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics. For existing scripts, compare units, layers and cell hierarchies. [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/stable/gallery.html) · [gdspy, gdstk and KLayout migration guide](https://layouttk.readthedocs.io/en/stable/interoperability.html)
+
+Run the Python examples and compare your results with KLayout screenshots. Place cell arrays, rasterize waveguides, clip windows or edit layout coordinates with NumPy and PyTorch. [Illustrated Python workflows](https://layouttk.readthedocs.io/en/stable/python-visual-workflows.html)
+
+**Stable release 0.5.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [PyPI](https://pypi.org/project/layouttk/0.5.0/) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
 
 | Task | Entry point |
 | --- | --- |
 | Scan cell, layer and repetition counts | `layouttk inventory` |
 | Extract multiple layers and keep dependencies | `layouttk extract --layer …` |
 | Compare stored records and placed geometry | `layouttk verify` |
-| Export selected windows | `layouttk clip`, `Layout.clip_file()` |
+| Clip windows and optionally retain hierarchy | `layouttk clip --keep-hierarchy`, `Layout.clip_file(..., keep_hierarchy=True)` |
+| Build die arrays, alignment marks and wafer grids | Python `layouttk.shapes`, `layouttk.templates` |
 | Combine or subtract placed layers | `layouttk boolean` |
 | Find or edit cells and layers | `layouttk query`, `layouttk edit` |
 | Write PNG, SVG or offline HTML | `layouttk raster`, `layouttk view` |
 
 Already have a layout? Start by extracting a layer and opening the result in KLayout. The guide shows which filename, top cell, and layer to replace. [Follow the extraction steps](https://layouttk.readthedocs.io/en/stable/command-line.html)
 
-Practice with a synthetic layout on layouttk 0.3.1 or later. The offline examples cover layer delivery, photonics window clipping, and delivery verification. Each includes a prompt for an internal agent, commands to copy, and expected results. After unpacking, open `layouttk/references/workflows.en.md`. With 0.4.1 or later, try the bundled `layouttk/assets/batch.jsonl`. [Download the offline examples](/assets/files/layouttk-agent-examples.zip)
+The offline bundle contains sample layouts for layer delivery, photonics window clipping, and delivery verification. Unpack it and follow `layouttk/references/workflows.en.md` with layouttk 0.5.0, or run the bundled `layouttk/assets/batch.jsonl`. [Download the offline examples](/assets/files/layouttk-agent-examples.zip)
 
 Standalone archives include English and Simplified Chinese guides and an Agent Skill. Run `layouttk guide --lang en` for the built-in guide. Add `--help` after a command to see its example, units and output. Agents using internal models can request one command with `layouttk describe --json query bounds`.
 
@@ -85,7 +90,13 @@ layouttk verify pad.gds metal.gds
 layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 ```
 
+Clipping produces flat geometry by default. Add `--keep-hierarchy` to preserve subcells and compact regular sub-arrays strictly inside the window. In the example above, enlarge the window to `1900,2900,3100,3600` and add the flag to retain the reference to `PAD` in `WIN_1`.
+
 [CLI reference](https://layouttk.readthedocs.io/en/stable/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/stable/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/stable/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)
+
+## Assemble a mask in Python
+
+Use `layouttk.shapes` to construct regions such as disks and rings, and `layouttk.templates` to place compact die arrays, alignment marks and verniers. The worked example reads back both GDSII and OASIS and checks cell dependencies, bounds and area. [Hierarchical mask workflow](https://layouttk.readthedocs.io/en/stable/python-workflows.html#build-a-hierarchical-mask-with-alignment-marks)
 
 ## Check a delivery with a JSONL batch
 
@@ -119,6 +130,6 @@ Convert the Mona Lisa JPEG to grayscale with Pillow and use NumPy to select pixe
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="220" loading="lazy" alt="Mona Lisa by Leonardo da Vinci"> | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-klayout.png" width="360" loading="lazy" alt="KLayout with mona-lisa.oas open, displaying layer 67/20 in cell TOP"> |
 
-[See the Python example on GitHub](https://github.com/zwh42/layouttk/blob/main/README.md#from-a-numpy-array-to-oasis--mona-lisa) · [Download the OASIS file](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](/assets/files/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
+[See the Python example on GitHub](https://github.com/zwh42/layouttk/blob/main/README.md#3-from-a-numpy-array-to-oasis) · [Download the OASIS file](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](/assets/files/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
-layouttk 0.4.1 uses the [MIT License](https://github.com/zwh42/layouttk/blob/main/LICENSE).
+layouttk 0.5.0 uses the [MIT License](https://github.com/zwh42/layouttk/blob/main/LICENSE).
