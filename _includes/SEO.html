@@ -23,6 +23,9 @@
     {% if page.software.version %}
     "version": {{ page.software.version | jsonify }},
     {% endif %}
+    {% if page.software.same_as %}
+    "sameAs": {{ page.software.same_as | jsonify }},
+    {% endif %}
     "codeRepository": {{ page.software.repository | jsonify }},
     "license": {{ page.software.license | jsonify }},
     "programmingLanguage": {{ page.software.languages | jsonify }}

@@ -8,8 +8,8 @@ alternates:
 layout: menu-page
 permalink: /layouttk/en/
 prose: true
-seo_title: "GDSII and OASIS Tools for Python and CLI | layouttk"
-description: "Extract layers, convert GDSII and OASIS, and clip large layouts while retaining cell hierarchy. Run layouttk examples in Python or with the standalone CLI."
+seo_title: "layouttk | GDSII and OASIS File Processing"
+description: "Install layouttk from PyPI to read GDSII and OASIS in Python. Use the standalone CLI to inspect GDS files, convert OASIS to GDSII, or clip layouts."
 img: layouttk/openebl-mzi.png
 image_alt: "SiEPIC openEBL MZI photonics layout rendered from OASIS with layouttk"
 sitemap:
@@ -18,6 +18,7 @@ software:
   name: layouttk
   url: /layouttk/
   version: "0.5.0"
+  same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/zwh42/layouttk
   license: https://spdx.org/licenses/MIT.html
   languages: [Python, Rust]
@@ -25,18 +26,24 @@ software:
 
 Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rust crate, or headless CLI. Select layer/datatype pairs during decoding and clip windows directly from a file.
 
-[English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
+[English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [layouttk Python package on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
 
 Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics. For existing scripts, compare units, layers and cell hierarchies. [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/latest/gallery.html) · [gdspy, gdstk and KLayout migration guide](https://layouttk.readthedocs.io/en/latest/interoperability.html)
 
 Run the Python examples and compare your results with KLayout screenshots. Place cell arrays, rasterize waveguides, clip windows or edit layout coordinates with NumPy and PyTorch. [Illustrated Python workflows](https://layouttk.readthedocs.io/en/latest/python-visual-workflows.html)
 
-**Stable release 0.5.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [PyPI](https://pypi.org/project/layouttk/0.5.0/) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+**Stable release 0.5.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+
+## GDSII and OASIS file processing
+
+GDSII files commonly use `.gds` or `.gdsii`. OASIS files use `.oas` or `.oasis`. Run `layouttk inventory` to find the top cell, layer pairs, and database units before processing a file.
 
 | Task | Entry point |
 | --- | --- |
-| Scan cell, layer and repetition counts | `layouttk inventory` |
-| Extract multiple layers and keep dependencies | `layouttk extract --layer …` |
+| Inspect a GDS or OASIS file | `layouttk inventory` |
+| Inspect GDSII record offsets and units | `layouttk gds index`, `layouttk gds units` |
+| Extract layers from GDSII or OASIS | `layouttk extract --layer …` |
+| Convert OASIS to GDSII | Preflight with `layouttk check --to gds --json`, then use `layouttk convert`. [Conversion and verification example](https://layouttk.readthedocs.io/en/latest/command-line.html#convert-oasis-to-gdsii) |
 | Compare stored records and placed geometry | `layouttk verify` |
 | Clip windows and optionally retain hierarchy | `layouttk clip --keep-hierarchy`, `Layout.clip_file(..., keep_hierarchy=True)` |
 | Build die arrays, alignment marks and wafer grids | Python `layouttk.shapes`, `layouttk.templates` |

@@ -94,6 +94,7 @@ puts "PASS: #{routes.size} pages share the design; #{link_count} local links/ass
 site_url = 'https://zwh42.github.io'
 project_routes = { 'zh-CN' => '/layouttk/', 'en' => '/layouttk/en/' }
 project_url = site_url + project_routes.fetch('zh-CN')
+pypi_url = 'https://pypi.org/project/layouttk/'
 alternates = project_routes.transform_values { |route| site_url + route }.merge('x-default' => project_url)
 sitemap = Nokogiri::XML(File.read(File.join(root, 'sitemap.xml')))
 descriptions = project_routes.map do |lang, route|
@@ -114,6 +115,8 @@ descriptions = project_routes.map do |lang, route|
   check(schema.dig('mainEntity', '@type') == 'SoftwareSourceCode', "layouttk structured data on #{route}")
   check(schema.dig('mainEntity', '@id') == project_url + '#software', "shared layouttk software identity on #{route}")
   check(schema['inLanguage'] == lang, "layouttk structured data language on #{route}")
+  check(project.css('a[href]').any? { |link| link['href'] == pypi_url && link.text.include?('layouttk') }, "named layouttk PyPI link on #{route}")
+  check(schema.dig('mainEntity', 'sameAs').include?(pypi_url), "layouttk PyPI identity on #{route}")
   project.at_css('meta[name=description]')['content']
 end
 check(descriptions.all? { |description| description.include?('GDSII') && description.include?('OASIS') } &&

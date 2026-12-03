@@ -8,8 +8,8 @@ alternates:
 layout: menu-page
 permalink: /layouttk/
 prose: true
-seo_title: "GDSII 与 OASIS 版图处理工具｜layouttk"
-description: "用 layouttk 提取、转换和核验 GDSII 与 OASIS 版图，从大文件裁片并保留层级。提供 Python 与独立 CLI 示例，以及 KLayout 读回方法。"
+seo_title: "layouttk｜GDSII 与 OASIS 版图文件处理"
+description: "从 PyPI 安装 layouttk，用 Python 读写 GDSII 与 OASIS。独立 CLI 支持查看 GDS 文件、提取图层、OASIS 转 GDSII 和保层级裁片。"
 img: layouttk/openebl-mzi.png
 image_alt: "layouttk 从 SiEPIC openEBL 的 OASIS 文件渲染的 MZI 硅光版图"
 sitemap:
@@ -18,6 +18,7 @@ software:
   name: layouttk
   url: /layouttk/
   version: "0.5.0"
+  same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/zwh42/layouttk
   license: https://spdx.org/licenses/MIT.html
   languages: [Python, Rust]
@@ -25,18 +26,24 @@ software:
 
 从 GDSII 或 OASIS 文件提取指定图层、核对交付版本，或从大文件裁出窗口。Python、Rust 和 CLI 共用整数 DBU 内核，可在无显示环境和 CI 运行。
 
-[中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [GitHub 源码](https://github.com/zwh42/layouttk)
+[中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [PyPI 上的 layouttk Python 包](https://pypi.org/project/layouttk/) · [GitHub 源码](https://github.com/zwh42/layouttk)
 
 公开版图示例集包含 SKY130、ASAP7、IHP SG13G2、Caravel 和 SiEPIC openEBL 硅光版图。迁移指南给出了坐标、图层和层级处理的 API 对照。[公开版图示例集](https://layouttk.readthedocs.io/en/latest/zh-CN/gallery.html) · [gdspy、gdstk 和 KLayout 迁移指南](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html)
 
 真实版图示例提供可运行的 Python 代码和 KLayout 截图，包括单元阵列、波导栅格化、窗口裁剪与 NumPy/PyTorch 坐标编辑。[Python 图解工作流](https://layouttk.readthedocs.io/en/latest/zh-CN/python-visual-workflows.html)
 
-**当前稳定版 0.5.0** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [PyPI](https://pypi.org/project/layouttk/0.5.0/) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+**当前稳定版 0.5.0** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+
+## 处理 GDSII 和 OASIS 文件
+
+GDSII 版图通常使用 `.gds` 或 `.gdsii` 扩展名，OASIS 版图使用 `.oas` 或 `.oasis`。处理文件前，可用 `layouttk inventory` 查看顶层单元、图层和数据库单位。
 
 | 任务 | 入口 |
 | --- | --- |
-| 扫描单元与图层清单 | `layouttk inventory` |
-| 从文件提取多个层及依赖 | `layouttk extract --layer …` |
+| 查看 GDS 或 OASIS 文件 | `layouttk inventory` |
+| 查看 GDSII 单元记录偏移与单位 | `layouttk gds index`、`layouttk gds units` |
+| 从 GDSII 或 OASIS 提取图层 | `layouttk extract --layer …` |
+| OASIS 转 GDSII | 用 `layouttk check --to gds --json` 预检，再用 `layouttk convert`。[转换与读回示例](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html#oasis-gdsii) |
 | 核对层级、文字和放置几何 | `layouttk verify` |
 | 裁出窗口并按需保留层级 | `layouttk clip --keep-hierarchy`、`Layout.clip_file(..., keep_hierarchy=True)` |
 | 生成器件阵列、对准标记与晶圆网格 | Python `layouttk.shapes`、`layouttk.templates` |
