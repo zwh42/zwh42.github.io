@@ -92,6 +92,20 @@ end
 puts "PASS: #{routes.size} pages share the design; #{link_count} local links/assets resolve"
 
 site_url = 'https://zwh42.github.io'
+llms_file = File.join(root, 'llms.txt')
+check(File.file?(llms_file), 'site AI index is published at /llms.txt')
+llms_index = File.read(llms_file)
+check(llms_index.start_with?("# 端点星日志\n"), 'site AI index starts with the site title')
+llms_links = llms_index.scan(/\]\((https:\/\/[^)]+)\)/).flatten
+check(%w[/archive/ /layouttk/llms.txt].all? { |path| llms_links.include?(site_url + path) }, 'site AI index links to the archive and layouttk AI index')
+llms_links.each do |href|
+  route = URI(href).path
+  target = File.join(root, route.end_with?('/') ? route + 'index.html' : route)
+  check(File.file?(target), "site AI index link exists: #{href}")
+end
+home = Nokogiri::HTML(File.read(File.join(root, 'index.html')))
+check(home.css('link[rel=describedby]').map { |link| link['href'] }.include?(site_url + '/llms.txt'), 'homepage links to the AI index')
+
 project_routes = { 'zh-CN' => '/layouttk/', 'en' => '/layouttk/en/' }
 project_url = site_url + project_routes.fetch('zh-CN')
 pypi_url = 'https://pypi.org/project/layouttk/'

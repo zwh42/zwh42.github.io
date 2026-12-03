@@ -3,6 +3,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.seo_title %}{{ page.seo_title | escape }}{% else %}{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}{% endif %}</title>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if page.url == '/' %}
+  <link rel="describedby" href="{{ '/llms.txt' | absolute_url }}">
+  {% endif %}
   {% for alternate in page.alternates %}
   <link rel="alternate" hreflang="{{ alternate[0] | escape }}" href="{{ alternate[1] | absolute_url }}">
   {% endfor %}

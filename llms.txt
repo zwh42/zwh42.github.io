@@ -1,0 +1,23 @@
+# 端点星日志
+
+> 端点星日志是一个简体中文个人博客，收录计算光刻、光学成像、掩模工艺的技术文章，以及 layouttk 等开源版图工具。
+
+## 站点导航
+
+- [博客首页](https://zwh42.github.io/): 最新文章与主题入口。
+- [文章归档](https://zwh42.github.io/archive/): 按时间查看全部已发布文章。
+- [分类与时间线](https://zwh42.github.io/categories/): 按主题浏览计算光刻、光学成像、掩模工艺与工具。
+
+## 计算光刻与掩模
+
+- [计算光刻的反问题](https://zwh42.github.io/why-computational-lithography.html): 成像带宽、邻近效应、工艺窗口和反设计约束。
+- [OPC、ILT 与 SMO](https://zwh42.github.io/opc-ilt-smo.html): 这三类方法的优化变量、目标和适用范围。
+- [TCC 与 SOCS](https://zwh42.github.io/tcc-socs.html): 部分相干成像的低秩表示及全芯片计算。
+- [曲线掩模与 OPC](https://zwh42.github.io/curvilinear-mask-manufacturing-opc-multigon.html): 曲线掩模写入、OASIS 与 MULTIGON 表示及制造验证。
+
+## 开源工具
+
+- [版图工具](https://zwh42.github.io/portfolio/): layouttk 与 KLayout Python 宏。
+- [layouttk 中文项目页](https://zwh42.github.io/layouttk/): Python、Rust 和独立 CLI 的 GDSII 与 OASIS 版图处理。
+- [layouttk English project page](https://zwh42.github.io/layouttk/en/): Installation and GDSII/OASIS workflows.
+- [layouttk 专用 AI 文档索引](https://zwh42.github.io/layouttk/llms.txt): PyPI、API、CLI 指南和可运行的离线示例。
