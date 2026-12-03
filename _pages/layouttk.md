@@ -28,7 +28,7 @@ software:
 
 [中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [PyPI 上的 layouttk Python 包](https://pypi.org/project/layouttk/) · [GitHub 源码](https://github.com/zwh42/layouttk)
 
-公开版图示例集包含 SKY130、ASAP7、IHP SG13G2、Caravel 和 SiEPIC openEBL 硅光版图。迁移指南给出了坐标、图层和层级处理的 API 对照。[公开版图示例集](https://layouttk.readthedocs.io/en/latest/zh-CN/gallery.html) · [gdspy、gdstk 和 KLayout 迁移指南](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html)
+公开版图示例集包含 SKY130、ASAP7、IHP SG13G2、Caravel 和 SiEPIC openEBL 硅光版图。选型对比与迁移指南给出了与 gdspy、gdstk、KLayout 的能力对照、FAQ 和坐标/图层映射。[与 gdspy、gdstk、KLayout 对比与 FAQ](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html) · [公开版图示例集](https://layouttk.readthedocs.io/en/latest/zh-CN/gallery.html) · [gdspy、gdstk 和 KLayout 迁移指南](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html)
 
 真实版图示例提供可运行的 Python 代码和 KLayout 截图，包括单元阵列、波导栅格化、窗口裁剪与 NumPy/PyTorch 坐标编辑。[Python 图解工作流](https://layouttk.readthedocs.io/en/latest/zh-CN/python-visual-workflows.html)
 
@@ -161,6 +161,6 @@ Python 可用 `Layer(7, 0) + Layer(8, 0)` 组合成 `LayerSet`，直接传给 `L
 | gdstk | 用 GDSII 或 OASIS 交换数据。gdstk 常用用户单位绘图，layouttk 可用 `dbu_nm` 表示一个 DBU 的物理长度。导出后核对层级、重复和属性。 |
 | KLayout | 用 `klayout.db` 读回结果并对递归几何做异或比较。KLayout 的 `dbu` 以 µm 表示，layouttk 的 `dbu_nm` 以 nm 表示。[KLayout 验证示例](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html) |
 
-硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)。
+硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)，工具选型与常见问题见[与 gdspy、gdstk、KLayout 对比与 FAQ](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html)。
 
-layouttk 0.5.0 采用 [MIT 许可证](https://github.com/zwh42/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt)
+layouttk 0.5.0 采用 [MIT 许可证](https://github.com/zwh42/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)

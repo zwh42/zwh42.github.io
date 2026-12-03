@@ -28,7 +28,7 @@ Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rus
 
 [English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [layouttk Python package on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
 
-Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics. For existing scripts, compare units, layers and cell hierarchies. [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/latest/gallery.html) · [gdspy, gdstk and KLayout migration guide](https://layouttk.readthedocs.io/en/latest/interoperability.html)
+Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics. Compare layouttk with gdspy, gdstk, and KLayout or map units, layers and cell hierarchies for existing scripts. [layouttk vs gdspy, gdstk & KLayout (FAQ)](https://layouttk.readthedocs.io/en/latest/alternatives.html) · [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/latest/gallery.html) · [gdspy, gdstk and KLayout migration guide](https://layouttk.readthedocs.io/en/latest/interoperability.html)
 
 Run the Python examples and compare your results with KLayout screenshots. Place cell arrays, rasterize waveguides, clip windows or edit layout coordinates with NumPy and PyTorch. [Illustrated Python workflows](https://layouttk.readthedocs.io/en/latest/python-visual-workflows.html)
 
@@ -106,7 +106,7 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 Clipping produces flat geometry by default. Add `--keep-hierarchy` to preserve subcells and compact regular sub-arrays strictly inside the window. In the example above, enlarge the window to `1900,2900,3100,3600` and add the flag to retain the reference to `PAD` in `WIN_1`.
 
-[CLI reference](https://layouttk.readthedocs.io/en/latest/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/latest/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt)
+[CLI reference](https://layouttk.readthedocs.io/en/latest/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html) · [vs gdspy / gdstk / KLayout](https://layouttk.readthedocs.io/en/latest/alternatives.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/latest/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt) · [Full AI context (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
 
 ## Assemble a mask in Python
 

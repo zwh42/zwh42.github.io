@@ -6,9 +6,14 @@ sitemap:
 ---
 # layouttk
 
-> layouttk is an open-source Python and Rust toolkit and command-line tool for reading, writing, extracting, and validating hierarchical GDSII and OASIS layouts.
+> layouttk is an open-source, headless Python and Rust toolkit and standalone CLI for reading, writing, extracting, clipping, converting, and verifying hierarchical GDSII and OASIS layouts. It serves as a maintained Python/Rust alternative to gdspy, a large-file streaming and conversion-preflight counterpart to gdstk, and a lightweight headless CLI/Python companion to KLayout.
 
 Coordinates are integer database units. `dbu_nm` gives the length of one DBU in nanometres. Layer selectors are `(layer, datatype)`. A Python `Cell.region()` query returns placed filled material. `PolygonBatch.from_layout()` exports local stored polygons. Use the target encoder's diagnostics before format conversion and verify geometry and metadata after reading back the output.
+
+## Full AI context
+
+- [Complete single-file AI reference (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt): Full comparison matrix (`layouttk` vs `gdspy`, `gdstk`, `KLayout`), copy-pasteable CLI and Python recipes, verified benchmarks, and FAQ.
+- [layouttk vs gdspy, gdstk, and KLayout](https://layouttk.readthedocs.io/en/latest/alternatives.html): Side-by-side comparison, migration advice, and FAQ. [中文对比与选型](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html).
 
 ## Stable release
 
