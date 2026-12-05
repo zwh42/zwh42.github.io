@@ -19,20 +19,20 @@ software:
   url: /layouttk/
   version: "0.5.0"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
-  repository: https://github.com/zwh42/layouttk
+  repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
   languages: [Python, Rust]
 ---
 
 Read, write, and verify hierarchical GDSII and OASIS using a Python library, Rust crate, or headless CLI. Select layer/datatype pairs during decoding and clip windows directly from a file.
 
-[English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [layouttk Python package on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
+[English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [layouttk Python package on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/nanoOPC/layouttk)
 
 Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics. Compare layouttk with gdspy, gdstk, and KLayout or map units, layers and cell hierarchies for existing scripts. [layouttk vs gdspy, gdstk & KLayout (FAQ)](https://layouttk.readthedocs.io/en/latest/alternatives.html) · [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/latest/gallery.html) · [gdspy, gdstk and KLayout migration guide](https://layouttk.readthedocs.io/en/latest/interoperability.html)
 
 Run the Python examples and compare your results with KLayout screenshots. Place cell arrays, rasterize waveguides, clip windows or edit layout coordinates with NumPy and PyTorch. [Illustrated Python workflows](https://layouttk.readthedocs.io/en/latest/python-visual-workflows.html)
 
-**Stable release 0.5.0** · [Python wheels, CLI and source downloads](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+**Stable release 0.5.0** · [Python wheels and source on PyPI](https://pypi.org/project/layouttk/0.5.0/#files) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
 
 ## GDSII and OASIS file processing
 
@@ -53,7 +53,7 @@ GDSII files commonly use `.gds` or `.gdsii`. OASIS files use `.oas` or `.oasis`.
 
 Already have a layout? Start by extracting a layer and opening the result in KLayout. The guide shows which filename, top cell, and layer to replace. [Follow the extraction steps](https://layouttk.readthedocs.io/en/latest/command-line.html)
 
-The offline bundle includes layer extraction, photonics clipping, and delivery verification. Run `layouttk/assets/batch.jsonl`, then follow `layouttk/references/automation.md` to check which window retains a child reference. The Python reference includes a runnable compact mask array. [Download the offline examples](/assets/files/layouttk-agent-examples.zip)
+The offline bundle includes layer extraction, photonics clipping, and delivery verification. Run `layouttk/assets/batch.jsonl`, then follow `layouttk/references/automation.md` to check which window retains a child reference. The Python reference includes a runnable compact mask array. [Download the offline examples](https://raw.githubusercontent.com/nanoOPC/layouttk/main/docs/downloads/layouttk-agent-examples.zip)
 
 Standalone archives include English and Simplified Chinese guides and an Agent Skill. Run `layouttk guide --lang en` for the built-in guide. Add `--help` after a command to see its example, units and output. Agents using internal models can request one command with `layouttk describe --json query bounds`.
 
@@ -66,11 +66,11 @@ cargo install layouttk --locked
 
 For offline installation, download the wheel for your platform and run `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` with CPython 3.11 or newer. Core layout operations require no third-party Python packages.
 
-Unpack the standalone CLI on Linux x86_64, Apple Silicon macOS, or Windows x64 and run it without a Python or Rust toolchain. The static Linux x86_64 baseline needs no system glibc or AVX/AVX2. It was tested on Linux 3.2.0-4. The project Homebrew tap installs the same CLI on macOS arm64 and Linux x86_64.
+Use Homebrew to build the CLI on Apple Silicon macOS or Linux x86_64, or run `cargo install layouttk --locked`. Prebuilt packages will be listed on [GitHub Releases](https://github.com/nanoOPC/layouttk/releases) when available.
 
 ```sh
-brew tap zwh42/layouttk https://github.com/zwh42/layouttk
-brew install zwh42/layouttk/layouttk
+brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk
+brew install nanoopc/layouttk/layouttk
 ```
 
 ## Create both formats on a 1 nm grid
@@ -134,7 +134,7 @@ In Python, `Layer(7, 0) + Layer(8, 0)` creates a `LayerSet` for `Layout.read(...
 
 Build a four-instance OASIS array from an inverter in the ASU/Arm ASAP7 predictive 7 nm library. On a SiEPIC silicon-photonics submission, use Pi to render a 1210 × 820 PNG or OpenCode to write one bounding rectangle per placed shape, from 108 shapes on layer `1/0` to the new layer `900/0`. The examples include source files, commands, and expected results.
 
-[English examples and KLayout checks](https://layouttk.readthedocs.io/en/latest/public-layouts.html) · [Public test fixtures and licenses](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python and Ruby API mapping](https://layouttk.readthedocs.io/en/latest/python-api.html)
+[English examples and KLayout checks](https://layouttk.readthedocs.io/en/latest/public-layouts.html) · [Public test fixtures and licenses](https://github.com/nanoOPC/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python and Ruby API mapping](https://layouttk.readthedocs.io/en/latest/python-api.html)
 
 ## Write OASIS from a NumPy array
 
@@ -142,8 +142,8 @@ Convert the Mona Lisa JPEG to grayscale with Pillow and use NumPy to select pixe
 
 | Source image | OASIS open in KLayout |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="220" loading="lazy" alt="Mona Lisa by Leonardo da Vinci"> | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-klayout.png" width="360" loading="lazy" alt="KLayout with mona-lisa.oas open, displaying layer 67/20 in cell TOP"> |
+| <img src="https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="220" loading="lazy" alt="Mona Lisa by Leonardo da Vinci"> | <img src="https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-klayout.png" width="360" loading="lazy" alt="KLayout with mona-lisa.oas open, displaying layer 67/20 in cell TOP"> |
 
-[See the Python example on GitHub](https://github.com/zwh42/layouttk/blob/main/README.md#3-from-a-numpy-array-to-oasis) · [Download the OASIS file](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](/assets/files/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
+[See the Python example on GitHub](https://github.com/nanoOPC/layouttk/blob/main/README.md#3-from-a-numpy-array-to-oasis) · [Download the OASIS file](https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](https://raw.githubusercontent.com/nanoOPC/layouttk/main/docs/downloads/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
-layouttk 0.5.0 uses the [MIT License](https://github.com/zwh42/layouttk/blob/main/LICENSE).
+layouttk 0.5.0 uses the [MIT License](https://github.com/nanoOPC/layouttk/blob/main/LICENSE).

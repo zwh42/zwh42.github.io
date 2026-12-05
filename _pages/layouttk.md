@@ -19,20 +19,20 @@ software:
   url: /layouttk/
   version: "0.5.0"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
-  repository: https://github.com/zwh42/layouttk
+  repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
   languages: [Python, Rust]
 ---
 
 从 GDSII 或 OASIS 文件提取指定图层、核对交付版本，或从大文件裁出窗口。Python、Rust 和 CLI 共用整数 DBU 内核，可在无显示环境和 CI 运行。
 
-[中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [PyPI 上的 layouttk Python 包](https://pypi.org/project/layouttk/) · [GitHub 源码](https://github.com/zwh42/layouttk)
+[中文文档](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [PyPI 上的 layouttk Python 包](https://pypi.org/project/layouttk/) · [GitHub 源码](https://github.com/nanoOPC/layouttk)
 
 公开版图示例集包含 SKY130、ASAP7、IHP SG13G2、Caravel 和 SiEPIC openEBL 硅光版图。选型对比与迁移指南给出了与 gdspy、gdstk、KLayout 的能力对照、FAQ 和坐标/图层映射。[与 gdspy、gdstk、KLayout 对比与 FAQ](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html) · [公开版图示例集](https://layouttk.readthedocs.io/en/latest/zh-CN/gallery.html) · [gdspy、gdstk 和 KLayout 迁移指南](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html)
 
 真实版图示例提供可运行的 Python 代码和 KLayout 截图，包括单元阵列、波导栅格化、窗口裁剪与 NumPy/PyTorch 坐标编辑。[Python 图解工作流](https://layouttk.readthedocs.io/en/latest/zh-CN/python-visual-workflows.html)
 
-**当前稳定版 0.5.0** · [下载 Python wheel、CLI 和源码](https://github.com/zwh42/layouttk/releases/tag/v0.5.0) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+**当前稳定版 0.5.0** · [PyPI wheels 和源码](https://pypi.org/project/layouttk/0.5.0/#files) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
 
 ## 处理 GDSII 和 OASIS 文件
 
@@ -53,7 +53,7 @@ GDSII 版图通常使用 `.gds` 或 `.gdsii` 扩展名，OASIS 版图使用 `.oa
 
 手上已有版图时，可先从文件提取一层并用 KLayout 打开结果。入门说明列出要替换的文件名、顶层和图层号。[按步骤抽层](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html)
 
-离线实例包含抽层、硅光裁片和交付核验。用 `layouttk/assets/batch.jsonl` 跑通批处理，再对照 `layouttk/references/automation.md` 检查保层级和跨边界两种窗口。Python 参考包含可运行的紧凑掩模阵列。 [下载离线实例包](/assets/files/layouttk-agent-examples.zip)
+离线实例包含抽层、硅光裁片和交付核验。用 `layouttk/assets/batch.jsonl` 跑通批处理，再对照 `layouttk/references/automation.md` 检查保层级和跨边界两种窗口。Python 参考包含可运行的紧凑掩模阵列。 [下载离线实例包](https://raw.githubusercontent.com/nanoOPC/layouttk/main/docs/downloads/layouttk-agent-examples.zip)
 
 内网部署时，解压包中有简体中文和英文指南、Agent Skill 和可执行文件。运行 `layouttk guide --lang zh-CN` 可直接阅读内置中文指南。选定命令后加 `--help`，可查看示例、参数单位和结果说明。内网 Agent 可用 `layouttk describe --json query bounds` 只读取一条命令。
 
@@ -71,11 +71,11 @@ Rust 项目可以运行 `cargo add layouttk` 添加依赖。需要交换 NumPy �
 
 使用 CPython 3.11 或更高版本时，可直接下载平台对应的 wheel，用 `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` 离线安装。核心版图操作无需第三方 Python 包。
 
-Linux x86_64、Apple Silicon macOS 和 Windows x64 均有独立 CLI，解压即可运行，无需 Python 或 Rust 工具链。Linux x86_64 静态 musl baseline 无需系统 glibc 或 AVX/AVX2，已在 Linux 3.2.0-4 内核上验证。macOS arm64 和 Linux x86_64 也可通过项目 Homebrew tap 安装。
+macOS arm64 和 Linux x86_64 可以通过 Homebrew 从源码构建 CLI。也可用 `cargo install layouttk --locked` 安装。预编译包发布后可从 [GitHub Releases](https://github.com/nanoOPC/layouttk/releases) 下载。
 
 ```sh
-brew tap zwh42/layouttk https://github.com/zwh42/layouttk
-brew install zwh42/layouttk/layouttk
+brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk
+brew install nanoopc/layouttk/layouttk
 ```
 
 ## 读写 GDSII 和 OASIS
@@ -141,7 +141,7 @@ Python 可用 `Layer(7, 0) + Layer(8, 0)` 组合成 `LayerSet`，直接传给 `L
 
 用 ASU/Arm ASAP7 7 nm 预测工艺库的反相器生成四实例 OASIS 阵列。在 SiEPIC 的硅光流片样本上，用 Pi 导出 1210 × 820 的 PNG，或用 OpenCode 把 `1/0` 层的 108 个放置图形逐一写成 `900/0` 层的包围盒。案例给出源文件、命令和读回结果。
 
-[中文实例与 KLayout 核验](https://layouttk.readthedocs.io/en/latest/zh-CN/public-layouts.html) · [公开测试数据与许可](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python 和 Ruby 接口对照](https://layouttk.readthedocs.io/en/latest/zh-CN/python-api.html)
+[中文实例与 KLayout 核验](https://layouttk.readthedocs.io/en/latest/zh-CN/public-layouts.html) · [公开测试数据与许可](https://github.com/nanoOPC/layouttk/tree/main/tests/fixtures/public_layouts) · [KLayout Python 和 Ruby 接口对照](https://layouttk.readthedocs.io/en/latest/zh-CN/python-api.html)
 
 ## 从 NumPy 数组生成 OASIS
 
@@ -149,18 +149,18 @@ Python 可用 `Layer(7, 0) + Layer(8, 0)` 组合成 `LayerSet`，直接传给 `L
 
 | 原图 | KLayout 打开的 OASIS 版图 |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="220" loading="lazy" alt="达·芬奇的《蒙娜丽莎》"> | <img src="https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-klayout.png" width="360" loading="lazy" alt="KLayout 打开 mona-lisa.oas，显示 TOP 单元的 67/20 层"> |
+| <img src="https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.jpg" width="220" loading="lazy" alt="达·芬奇的《蒙娜丽莎》"> | <img src="https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa-klayout.png" width="360" loading="lazy" alt="KLayout 打开 mona-lisa.oas，显示 TOP 单元的 67/20 层"> |
 
-[查看 GitHub 上的 Python 示例](https://github.com/zwh42/layouttk/blob/main/README.zh-CN.md#2-从-numpy-数组生成-oasis) · [下载 OASIS](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [下载离线实例包](/assets/files/layouttk-agent-examples.zip) · [原图来源与公有领域说明](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
+[查看 GitHub 上的 Python 示例](https://github.com/nanoOPC/layouttk/blob/main/README.zh-CN.md#2-从-numpy-数组生成-oasis) · [下载 OASIS](https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [下载离线实例包](https://raw.githubusercontent.com/nanoOPC/layouttk/main/docs/downloads/layouttk-agent-examples.zip) · [原图来源与公有领域说明](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
 ## 从 gdspy、gdstk 或 KLayout 开始
 
 | 现有工具 | 接入 layouttk 时先检查什么 |
 | --- | --- |
-| gdspy | `GdsLibrary`、单元引用和几何操作可按工作流迁移。把用户单位中的坐标换算为整数 DBU，再核对放置后的轮廓。[gdspy 迁移对照](https://github.com/zwh42/layouttk/blob/main/docs/gdspy-coverage.md) |
+| gdspy | `GdsLibrary`、单元引用和几何操作可按工作流迁移。把用户单位中的坐标换算为整数 DBU，再核对放置后的轮廓。[gdspy 迁移对照](https://github.com/nanoOPC/layouttk/blob/main/docs/gdspy-coverage.md) |
 | gdstk | 用 GDSII 或 OASIS 交换数据。gdstk 常用用户单位绘图，layouttk 可用 `dbu_nm` 表示一个 DBU 的物理长度。导出后核对层级、重复和属性。 |
 | KLayout | 用 `klayout.db` 读回结果并对递归几何做异或比较。KLayout 的 `dbu` 以 µm 表示，layouttk 的 `dbu_nm` 以 nm 表示。[KLayout 验证示例](https://layouttk.readthedocs.io/en/latest/zh-CN/interoperability.html) |
 
 硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)，工具选型与常见问题见[与 gdspy、gdstk、KLayout 对比与 FAQ](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html)。
 
-layouttk 0.5.0 采用 [MIT 许可证](https://github.com/zwh42/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
+layouttk 0.5.0 采用 [MIT 许可证](https://github.com/nanoOPC/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)

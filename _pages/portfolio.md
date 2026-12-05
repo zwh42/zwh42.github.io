@@ -9,7 +9,7 @@ description: "开源工具包括 layouttk 和 KLayout Python 宏。使用 layout
 
 layouttk 可以从 GDSII 或 OASIS 文件提取图层、合并或相减图形、从大文件裁出窗口，再核对几何、单元和属性。内网机器解压独立命令行发行包即可使用，包内有中英文入门。Python 和 Rust 接口适合将这些步骤接入现有工作流。
 
-[中文项目页](/layouttk/) · [English project page](/layouttk/en/) · [发布说明](https://github.com/zwh42/layouttk/releases/latest)
+[中文项目页](/layouttk/) · [English project page](/layouttk/en/) · [Python 包](https://pypi.org/project/layouttk/)
 
 ## KLayout-PyMacros
 
