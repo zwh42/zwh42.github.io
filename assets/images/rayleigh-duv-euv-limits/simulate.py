@@ -21,6 +21,90 @@ c = 2.99792458e8
 eV = 1.602176634e-19
 hc_eV_nm = (h * c / eV) * 1e9
 E_euv_J = (hc_eV_nm / 13.5) * eV
+E_arf_J = (hc_eV_nm / 193.368) * eV
+
+# =============================================================================
+# 0. Quantitative First-Principles Verification Printout
+# =============================================================================
+# Non-paraxial immersion DOF gain at NA = 0.90
+na_cmp = 0.90
+n_w = 1.4366
+dof_gain_090 = (1.0 - np.sqrt(1.0 - na_cmp**2)) / (n_w - np.sqrt(n_w**2 - na_cmp**2))
+print(f"Non-paraxial DOF gain (water vs dry at NA=0.90): {dof_gain_090:.3f}x (paraxial = {n_w:.3f}x)")
+
+# Unpolarized contrast at ArF-i NA=1.35 (n_r=1.70)
+V_tm_135 = 1.0 - 2.0 * (1.35 / 1.70)**2
+C_unpol_135 = 0.5 * (1.0 + V_tm_135)
+print(f"ArF-i 1.35 NA: V_TM = {V_tm_135:.3f}, Unpolarized relative contrast = {C_unpol_135:.3f}")
+
+# Secondary electron Gaussian blur MTF attenuation: exp(-2 * pi^2 * (sigma/P)^2)
+for P_nm in [27.0, 16.0, 12.0, 8.0]:
+    for sig in [1.5, 2.0]:
+        att = np.exp(-2.0 * (np.pi * sig / P_nm)**2)
+        print(f"Blur MTF (P={P_nm:4.1f} nm, CD={P_nm/2:4.1f} nm, sigma={sig:.1f} nm): {att*100:5.1f}%")
+
+# Required dose to achieve N_abs = 500 photons per pixel (CD x CD) in 15 nm resist
+for resist, alpha_um in [("CAR (4.5/um)", 4.5), ("MOR (18/um)", 18.0)]:
+    abs_f = 1.0 - np.exp(-alpha_um * 1e-3 * 15.0)
+    for cd in [13.0, 8.0, 6.0]:
+        # N_abs = (D * 1e-3 / 1e14 / E_euv_J) * cd^2 * abs_f = 500
+        D_req = 500.0 * E_euv_J * 1e17 / (cd**2 * abs_f)
+        print(f"Dose for N_abs=500 ({resist}, CD={cd:4.1f}nm): {D_req:6.1f} mJ/cm^2")
+
+# =============================================================================
+# Helper: Exact 1D Abbe Aerial Image Simulator
+# =============================================================================
+x_norm = np.linspace(-1.5, 1.5, 600)
+
+def simulate_aerial_image(k1, mode='disk', sigma=0.6, att_trans=0.0):
+    """Exact 1D Abbe summation for 1:1 line/space grating.
+    att_trans = 0.0 -> binary mask (t_dark = 0)
+    att_trans = 0.06 -> 6% Att-PSM (t_dark = -sqrt(0.06))
+    """
+    t_dark = -np.sqrt(att_trans) if att_trans > 0 else 0.0
+    orders = np.arange(-15, 16)
+    coeffs = np.array([
+        0.5 * (1.0 + t_dark) if m == 0 else (1.0 - t_dark) * np.sin(m * np.pi / 2.0) / (m * np.pi)
+        for m in orders
+    ])
+    if mode == 'coherent':
+        s_pts = np.linspace(-0.05, 0.05, 11)
+        weights = np.ones_like(s_pts)
+    elif mode == 'disk':
+        s_pts = np.linspace(-sigma, sigma, 121)
+        weights = np.sqrt(np.maximum(0.0, sigma**2 - s_pts**2))
+    elif mode == 'annular':
+        # 2D annular ring (sigma_in=0.6, sigma_out=0.9) projected onto 1D kx
+        s_pts = np.linspace(-0.90, 0.90, 181)
+        w_out = np.sqrt(np.maximum(0.0, 0.90**2 - s_pts**2))
+        w_in = np.sqrt(np.maximum(0.0, 0.60**2 - s_pts**2))
+        weights = np.maximum(0.0, w_out - w_in)
+    elif mode == 'dipole':
+        s_pos = np.linspace(0.84, 0.96, 40)
+        s_pts = np.concatenate([-s_pos, s_pos])
+        weights = np.ones_like(s_pts)
+    weights = weights / np.sum(weights)
+
+    I_total = np.zeros_like(x_norm)
+    for s, w in zip(s_pts, weights):
+        E = np.zeros_like(x_norm, dtype=np.complex128)
+        for m, a_m in zip(orders, coeffs):
+            f_pupil = s + m / (2.0 * k1)
+            if abs(f_pupil) <= 1.0:
+                E += a_m * np.exp(1j * 2.0 * np.pi * m * x_norm)
+        I_total += w * (np.abs(E) ** 2)
+    return I_total
+
+def contrast(I):
+    return (np.max(I) - np.min(I)) / (np.max(I) + np.min(I)) if (np.max(I) + np.min(I)) > 0 else 0.0
+
+def nils_at_quarter_pitch(I):
+    # Target edge for 1:1 grating is at x_norm = 0.25 (half-pitch = 0.50 in pitch units)
+    idx = np.argmin(np.abs(x_norm - 0.25))
+    dx = x_norm[1] - x_norm[0]
+    dI_dx = (I[idx + 1] - I[idx - 1]) / (2.0 * dx)
+    # NILS = CD * |d(ln I)/dx| = 0.5 * |dI/dx| / I(x_e)
+    return 0.5 * abs(dI_dx) / I[idx] if I[idx] > 1e-9 else 0.0
 
 # =============================================================================
 # FIG 1: Abbe Spatial Frequency Filtering & First-Principles Aerial Image
@@ -28,7 +112,6 @@ E_euv_J = (hc_eV_nm / 13.5) * eV
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.2), gridspec_kw={'width_ratios': [1.05, 1.15]})
 fig.patch.set_facecolor('white')
 
-# --- Panel A: Pupil Plane Filtering ---
 ax1.set_xlim(-2.45, 2.45)
 ax1.set_ylim(-1.82, 1.62)
 ax1.set_aspect('equal')
@@ -47,7 +130,6 @@ for idx, (cx, cy) in enumerate(centers):
     ax1.text(cx, cy + R + 0.22, titles_sub[idx], ha='center', va='bottom', fontsize=9.5, color='#17202A')
     ax1.text(cx, cy - R - 0.13, "物镜光瞳半径 $= NA/\\lambda$", ha='center', va='top', fontsize=8.4, color='#1B4F72')
 
-# Left pupil: On-axis
 cx, cy = centers[0]
 d_on = R * 0.78
 ax1.scatter([cx], [cy], s=85, color='#C0392B', zorder=5, edgecolor='white', lw=0.8)
@@ -61,7 +143,6 @@ ax1.text(cx + d_on/2, cy - 0.50, "$\\Delta f = 1/P \\leq NA/\\lambda$", ha='cent
 ax1.text(cx, cy - 1.48, "0级 + $\\pm 1$级三光束干涉\n最大频移 $= NA/\\lambda$", ha='center', va='center', fontsize=8.3, color='#424949',
          bbox=dict(boxstyle='round,pad=0.35', facecolor='#F8F9F9', edgecolor='#D5DBDB'))
 
-# Right pupil: Extreme OAI
 cx, cy = centers[1]
 d_oai = R * 0.80
 ax1.scatter([cx + d_oai], [cy], s=85, color='#C0392B', zorder=5, edgecolor='white', lw=0.8)
@@ -74,39 +155,11 @@ ax1.text(cx, cy - 0.50, "$\\Delta f_{\\max} = 1/P_{\\min} = 2NA/\\lambda$", ha='
 ax1.text(cx, cy - 1.48, "0级 + -1级极限双光束干涉\n频宽翻倍 $\\Rightarrow CD_{\\min} = 0.25\\,\\lambda/NA$", ha='center', va='center', fontsize=8.3, color='#145A32',
          bbox=dict(boxstyle='round,pad=0.35', facecolor='#EAFAF1', edgecolor='#A9DFBF'))
 
-# --- Panel B: Exact 1D Abbe Aerial Image Simulation ---
-x_norm = np.linspace(-1.5, 1.5, 600)
-
-def simulate_aerial_image(k1, mode='disk', sigma=0.6):
-    orders = np.arange(-15, 16)
-    coeffs = np.array([0.5 if m == 0 else np.sin(m * np.pi / 2.0) / (m * np.pi) for m in orders])
-    if mode == 'disk':
-        s_pts = np.linspace(-sigma, sigma, 121)
-        weights = np.sqrt(np.maximum(0, sigma**2 - s_pts**2))
-    elif mode == 'dipole':
-        s_pos = np.linspace(0.84, 0.96, 40)
-        s_pts = np.concatenate([-s_pos, s_pos])
-        weights = np.ones_like(s_pts)
-    weights = weights / np.sum(weights)
-
-    I_total = np.zeros_like(x_norm)
-    for s, w in zip(s_pts, weights):
-        E = np.zeros_like(x_norm, dtype=np.complex128)
-        for m, a_m in zip(orders, coeffs):
-            f_pupil = s + m / (2.0 * k1)
-            if abs(f_pupil) <= 1.0:
-                E += a_m * np.exp(1j * 2.0 * np.pi * m * x_norm)
-        I_total += w * (np.abs(E) ** 2)
-    return I_total
-
 mask_ideal = np.where((np.abs((x_norm + 0.5) % 1.0 - 0.5)) < 0.25, 1.0, 0.0)
 I_k08 = simulate_aerial_image(0.80, 'disk', sigma=0.6)
 I_k040_disk = simulate_aerial_image(0.40, 'disk', sigma=0.6)
 I_k030_dip = simulate_aerial_image(0.30, 'dipole')
 I_k026_dip = simulate_aerial_image(0.26, 'dipole')
-
-def contrast(I):
-    return (np.max(I) - np.min(I)) / (np.max(I) + np.min(I))
 
 ax2.fill_between(x_norm, 0, mask_ideal, color='#EAEDED', alpha=0.85, label='理想掩模透射图形 (1:1 线/距)')
 ax2.plot(x_norm, I_k08, color='#1F618D', lw=2.1, label=f'$k_1=0.80$ (传统圆盘, 对比度={contrast(I_k08):.2f})')
@@ -177,7 +230,6 @@ for lam_m, txt, y_m, col, mk, dy in milestones:
     ax.text(lam_m, y_m + dy, txt, ha='center', va='center', fontsize=8.4, color=col,
             bbox=dict(boxstyle='round,pad=0.22', facecolor='white', edgecolor=col, alpha=0.92, lw=0.8))
 
-# Immersion effective wavelength arrow placed cleanly at y=47
 ax.annotate("", xy=(134.6, 47), xytext=(193.4, 47),
             arrowprops=dict(arrowstyle='->', color='#0E6251', lw=2.6))
 ax.text(105, 55, "193i 水浸没 ($n=1.437$)\n等效 $\\lambda_{\\mathrm{eff}}=134.6\\,\\mathrm{nm}$\n绕开并终结 157 nm",
@@ -186,7 +238,6 @@ ax.text(105, 55, "193i 水浸没 ($n=1.437$)\n等效 $\\lambda_{\\mathrm{eff}}=1
 ax.annotate("", xy=(134.6, 47.5), xytext=(116, 51),
             arrowprops=dict(arrowstyle='-', color='#0E6251', lw=1.0, ls='--'))
 
-# O2 absorption edge cleanly placed at top right of 190 nm line
 ax.axvline(190.0, color='#B7950B', ls='--', lw=1.1, alpha=0.7)
 ax.annotate("$\\mathrm{O}_2$ 真空紫外吸收壁 (~190 nm)", xy=(190, 94), xytext=(112, 95),
             ha='center', va='center', fontsize=8.3, color='#9A7D0A',
@@ -259,12 +310,10 @@ ax1.set_title("(a) 高 NA 下的矢量偏振退化：TM 偏振对比度消失与
 ax1.legend(loc='upper right', fontsize=7.8, framealpha=0.94)
 ax1.grid(True, alpha=0.25, ls='--')
 
-# --- Panel B: DOF ---
 na_dry_arr = np.linspace(0.50, 0.96, 200)
 dof_dry = 0.5 * 193.368 / (2.0 * (1.0 - np.sqrt(1.0 - na_dry_arr**2)))
 
 na_imm_arr = np.linspace(0.75, 1.40, 200)
-n_w = 1.4366
 dof_imm = 0.5 * 193.368 / (2.0 * (n_w - np.sqrt(n_w**2 - na_imm_arr**2)))
 
 na_euv_arr = np.linspace(0.25, 0.85, 200)
@@ -339,7 +388,6 @@ ax1.text(1.7, 74, "DUV 193 nm 阵营\n(EPE 误差 + 成本墙)", ha='center', va
 ax1.text(5.5, 74, "EUV 13.5 nm 阵营\n(光子散粒噪声 + 焦深墙)", ha='center', va='top', fontsize=8.6, color='#5B2C6F',
          bbox=dict(boxstyle='round,pad=0.3', facecolor='#F5EEF8', edgecolor='#D2B4DE'))
 
-# Clean non-overlapping fab strategy annotations pointing above bar text
 ax1.annotate("Micron 1β DRAM\nDUV SAQP 终极极限", xy=(3, 14.5), xytext=(2.4, 34),
              ha='center', fontsize=7.6, color='#1B4F72',
              bbox=dict(boxstyle='round,pad=0.22', facecolor='white', edgecolor='#AED6F1', alpha=0.92),
@@ -361,7 +409,6 @@ ax1.set_title("(a) DUV 与 EUV 光学理论极限 vs 晶圆厂工程量产极限
 ax1.legend(loc='upper right', fontsize=7.7, framealpha=0.94, bbox_to_anchor=(0.99, 0.80))
 ax1.grid(True, axis='y', alpha=0.25, ls='--')
 
-# --- Panel B: EUV Quantum-Statistical Limit ---
 cd_arr = np.linspace(4.0, 20.0, 300)
 h_resist = 15.0
 abs_car = 1.0 - np.exp(-4.5e-3 * h_resist)
@@ -391,7 +438,6 @@ ax2.axvline(5.5, color='#2C3E50', ls='--', lw=1.3)
 ax2.text(4.75, 26.8, "二次电子模糊\n(~2 nm) +\n原子尺度墙", ha='center', va='center', fontsize=7.6, color='#2C3E50',
          bbox=dict(boxstyle='round,pad=0.22', facecolor='#F8F9F9', edgecolor='#ABB2B9', alpha=0.95))
 
-# Put NA milestone labels neatly near top/middle clear spaces with subtle boxes
 for x_c, y_c, lbl_c in [(13.5, 19.0, "0.33 NA\n13.5 nm"), (8.0, 19.0, "High-NA\n8 nm"), (6.0, 22.8, "Hyper-NA\n6 nm")]:
     ax2.axvline(x_c, color='#7F8C8D', ls=':', lw=0.95, alpha=0.75)
     ax2.text(x_c, y_c, lbl_c, ha='center', va='center', fontsize=7.6, color='#34495E',
@@ -408,4 +454,84 @@ ax2.grid(True, alpha=0.25, ls='--')
 plt.tight_layout(pad=1.5)
 plt.savefig(os.path.join(OUT_DIR, "fig4_duv_euv_physical_limits.png"), bbox_inches='tight')
 plt.close()
-print("Regenerated all 4 figures cleanly.")
+
+# =============================================================================
+# FIG 5: RET Impact on Contrast vs k1 (Singularity at 0.25) & EUV R^N Throughput Cliff
+# =============================================================================
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.1))
+fig.patch.set_facecolor('white')
+
+# --- Panel A: Aerial Image Contrast vs k1 across RET strategies ---
+k1_grid = np.linspace(0.252, 0.72, 120)
+c_coh = [contrast(simulate_aerial_image(k, 'coherent')) for k in k1_grid]
+c_disk = [contrast(simulate_aerial_image(k, 'disk', sigma=0.6)) for k in k1_grid]
+c_ann = [contrast(simulate_aerial_image(k, 'annular')) for k in k1_grid]
+c_dip = [contrast(simulate_aerial_image(k, 'dipole')) for k in k1_grid]
+c_dip_psm = [contrast(simulate_aerial_image(k, 'dipole', att_trans=0.06)) for k in k1_grid]
+
+ax1.plot(k1_grid, c_coh, color='#7F8C8D', lw=1.9, ls=':', label='近相干正入射 ($\\sigma=0.05$, $k_1=0.50$ 陡崖)')
+ax1.plot(k1_grid, c_disk, color='#2980B9', lw=2.1, ls='--', label='传统圆盘照明 ($\\sigma=0.60$, 二元掩模)')
+ax1.plot(k1_grid, c_ann, color='#16A085', lw=2.2, label='环形离轴照明 (Annular $0.6/0.9$, 二元掩模)')
+ax1.plot(k1_grid, c_dip, color='#D35400', lw=2.3, label='强偶极照明 (Dipole $0.84\\text{--}0.96$, 二元掩模)')
+ax1.plot(k1_grid, c_dip_psm, color='#C0392B', lw=2.4, label='强偶极 + 6% 衰减相移掩模 (Att-PSM)')
+
+ax1.axvline(0.25, color='#922B21', ls='--', lw=1.5)
+ax1.axvspan(0.22, 0.25, color='#FDEDEC', alpha=0.75)
+ax1.text(0.235, 0.50, "经典单次曝光物理禁区\n($k_1 < 0.25$)", ha='center', va='center',
+         fontsize=8.2, color='#922B21', rotation=90)
+ax1.axvline(0.28, color='#2C3E50', ls=':', lw=1.1)
+ax1.annotate("先进制程单曝量产极限\n($k_1 \\approx 0.28$)", xy=(0.28, 0.78), xytext=(0.35, 0.22),
+             ha='center', fontsize=8.0, color='#17202A',
+             bbox=dict(boxstyle='round,pad=0.22', facecolor='white', edgecolor='#ABB2B9', alpha=0.94),
+             arrowprops=dict(arrowstyle='->', color='#2C3E50', lw=1.0))
+
+ax1.set_xlim(0.22, 0.72)
+ax1.set_ylim(-0.02, 1.06)
+ax1.set_xlabel("无量纲工艺系数 $k_1 = CD \\cdot NA / \\lambda$", fontsize=10)
+ax1.set_ylabel("像面光强对比度 $(I_{\\max}-I_{\\min})/(I_{\\max}+I_{\\min})$", fontsize=10)
+ax1.set_title("(a) 不同 RET 策略如何挽救低 $k_1$ 对比度（及 0.25 奇点）", fontsize=11.0, pad=10)
+ax1.legend(loc='lower right', fontsize=7.6, framealpha=0.94)
+ax1.grid(True, alpha=0.25, ls='--')
+
+# --- Panel B: EUV Optical Train Throughput R^N (13.5 nm Mo/Si vs 6.7 nm La/B4C) ---
+N_mirrors = np.arange(1, 14)
+T_mosi_70 = 100.0 * (0.70 ** N_mirrors)
+T_lab_60 = 100.0 * (0.60 ** N_mirrors)
+T_lab_55 = 100.0 * (0.55 ** N_mirrors)
+T_lab_45 = 100.0 * (0.45 ** N_mirrors)
+
+ax2.plot(N_mirrors, T_mosi_70, color='#6C3483', marker='o', ms=5, lw=2.4, label='13.5 nm Mo/Si 多层镜 ($R=70\\%$，量产成熟)')
+ax2.plot(N_mirrors, T_lab_60, color='#2980B9', marker='s', ms=4.5, lw=2.0, ls='--', label='6.7 nm $\\mathrm{La/B}_4\\mathrm{C}$ 乐观上限 ($R=60\\%$)')
+ax2.plot(N_mirrors, T_lab_55, color='#D35400', marker='^', ms=4.5, lw=2.2, ls='-.', label='6.7 nm $\\mathrm{La/B}_4\\mathrm{C}$ 典型实验 ($R=55\\%$)')
+ax2.plot(N_mirrors, T_lab_45, color='#C0392B', marker='v', ms=4.5, lw=1.9, ls=':', label='6.7 nm $\\mathrm{La/B}_4\\mathrm{C}$ 界面退化 ($R=45\\%$)')
+
+ax2.set_yscale('log')
+ax2.axvline(11, color='#2C3E50', ls='--', lw=1.3)
+ax2.axvspan(10, 12, color='#F4ECF7', alpha=0.55)
+ax2.text(11.0, 52, "EUV 整机反射镜数\n($N \\approx 10$–$12$)", ha='center', va='center', fontsize=8.0, color='#4A235A',
+         bbox=dict(boxstyle='round,pad=0.22', facecolor='white', edgecolor='#D2B4DE', alpha=0.94))
+
+# Annotate 11-mirror gap (1.98% vs 0.14% -> 14.2x drop)
+y_top_11 = 100.0 * (0.70 ** 11)
+y_bot_11 = 100.0 * (0.55 ** 11)
+ax2.annotate("", xy=(11, y_bot_11), xytext=(11, y_top_11),
+             arrowprops=dict(arrowstyle='<->', color='#922B21', lw=1.8))
+ax2.annotate("11 镜总透过率差 14.2 倍!\n(1.98% vs 0.14%)", xy=(11, np.sqrt(y_top_11 * y_bot_11)), xytext=(6.0, 0.25),
+             ha='center', va='center', fontsize=8.2, color='#922B21',
+             bbox=dict(boxstyle='round,pad=0.28', facecolor='#FFF5F5', edgecolor='#E6B0AA', alpha=0.95),
+             arrowprops=dict(arrowstyle='->', color='#922B21', lw=1.1))
+
+ax2.set_xlim(1, 13.5)
+ax2.set_ylim(0.005, 110)
+ax2.set_xticks(N_mirrors)
+ax2.set_xlabel("光刻机整机布拉格反射镜数量 $N$（含照明 + 掩模 + 物镜）", fontsize=10)
+ax2.set_ylabel("光学链路总光强透过率 $R^N$ (%，对数坐标)", fontsize=10)
+ax2.set_title("(b) 为什么 6.7 nm BEUV 被阻击：多层镜 $R^N$ 指数雪崩", fontsize=11.0, pad=10)
+ax2.legend(loc='lower left', fontsize=7.6, framealpha=0.94)
+ax2.grid(True, which='both', alpha=0.22, ls='--')
+
+plt.tight_layout(pad=1.5)
+plt.savefig(os.path.join(OUT_DIR, "fig5_k1_ret_euv_throughput.png"), bbox_inches='tight')
+plt.close()
+
+print("All 5 figures generated successfully in:", OUT_DIR)

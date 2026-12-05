@@ -434,7 +434,7 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "modifications": "Original scientific plot generated from accompanying first-principles Python simulation script.",
-    "accessed": "2026-12-03",
+    "accessed": "2026-12-05",
     "sha256": "96866b24b9119bde9264503f2660b15d8dbf5022aa752777c9a577d6a158717d"
   },
   {
@@ -446,7 +446,7 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "modifications": "Original scientific plot generated from accompanying first-principles Python simulation script.",
-    "accessed": "2026-12-03",
+    "accessed": "2026-12-05",
     "sha256": "07ee02e5d93eebf2a74a6b6ce59bce45799d69cb942963441a104a99d8464173"
   },
   {
@@ -458,7 +458,7 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "modifications": "Original scientific plot generated from accompanying first-principles Python simulation script.",
-    "accessed": "2026-12-03",
+    "accessed": "2026-12-05",
     "sha256": "6806178d629ee70576ce7d5736f8269d4de800cb0b45e373fc8434a8ffa7610e"
   },
   {
@@ -470,7 +470,19 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "modifications": "Original scientific plot generated from accompanying first-principles Python simulation script.",
-    "accessed": "2026-12-03",
+    "accessed": "2026-12-05",
     "sha256": "0dcd94d56a53aefcc049ab233151f66c359d7b9f46cf01aa50eae6715c7341e0"
+  },
+  {
+    "file": "../rayleigh-duv-euv-limits/fig5_k1_ret_euv_throughput.png",
+    "title": "Aerial image contrast vs k1 across RET strategies (with k1=0.25 singularity) and EUV optical train throughput R^N for 13.5 nm Mo/Si vs 6.7 nm La/B4C",
+    "creator": "端点星日志",
+    "source_page": "/assets/images/rayleigh-duv-euv-limits/simulate.py",
+    "original_url": "/assets/images/rayleigh-duv-euv-limits/fig5_k1_ret_euv_throughput.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original scientific plot generated from accompanying first-principles Python simulation script.",
+    "accessed": "2026-12-05",
+    "sha256": "a2f7c8e38f66fd171fb857a3cd191d29e6142a27dc5f0b88ca5e4ca2bbf3faaa"
   }
 ]
