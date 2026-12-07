@@ -115,6 +115,16 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 
 [命令行参考](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/zh-CN/python-api.html)
 
+## 读取版图元数据
+
+layouttk 0.5.1 提供文件摘要。
+
+```sh
+layouttk inventory pad.oas --summary --format json
+```
+
+JSON 中的 `report.dbu_nm` 给出每个 DBU 的纳米数，`report.top_cells` 列出顶层单元，`report.layers` 给出图层二元编号及匹配的 OASIS 内嵌名称。安装 `layouttk[mcp]` 可从本地只读工具 `layout_metadata` 取得相同结果。 [中文命令行与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html)
+
 ## 用 Python 组装掩模
 
 `layouttk.shapes` 生成圆盘、环等区域。`layouttk.templates` 可放置紧凑的器件阵列、对准标记和游标。示例会重新读入 GDSII 和 OASIS 文件，核对单元依赖、范围和面积。[层级掩模示例](https://layouttk.readthedocs.io/en/latest/zh-CN/python-workflows.html)

@@ -108,6 +108,16 @@ Clipping produces flat geometry by default. Add `--keep-hierarchy` to preserve s
 
 [CLI reference](https://layouttk.readthedocs.io/en/latest/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html) · [vs gdspy / gdstk / KLayout](https://layouttk.readthedocs.io/en/latest/alternatives.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/latest/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt) · [Full AI context (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
 
+## Read layout metadata
+
+layouttk 0.5.1 adds a file summary.
+
+```sh
+layouttk inventory pad.oas --summary --format json
+```
+
+Read the grid in nanometres from `report.dbu_nm`, root names from `report.top_cells`, and layer/type pairs and embedded OASIS names from `report.layers`. Install `layouttk[mcp]` to retrieve the same JSON fields from the local read-only `layout_metadata` tool. [CLI and MCP guide](https://layouttk.readthedocs.io/en/latest/command-line.html)
+
 ## Assemble a mask in Python
 
 Use `layouttk.shapes` to construct regions such as disks and rings, and `layouttk.templates` to place compact die arrays, alignment marks and verniers. The worked example reads back both GDSII and OASIS and checks cell dependencies, bounds and area. [Hierarchical mask workflow](https://layouttk.readthedocs.io/en/latest/python-workflows.html#build-a-hierarchical-mask-with-alignment-marks)
