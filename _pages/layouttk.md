@@ -123,7 +123,7 @@ layouttk 0.5.1 提供文件摘要。
 layouttk inventory pad.oas --summary --format json
 ```
 
-JSON 中的 `report.dbu_nm` 给出每个 DBU 的纳米数，`report.top_cells` 列出顶层单元，`report.layers` 给出图层二元编号及匹配的 OASIS 内嵌名称。安装 `layouttk[mcp]` 可从本地只读工具 `layout_metadata` 取得相同结果。 [中文命令行与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html)
+JSON 中的 `report.dbu_nm` 给出每个 DBU 的纳米数，`report.top_cells` 列出顶层单元，`report.layers` 给出图层二元编号及匹配的 OASIS 内嵌名称。安装 `layouttk[mcp]` 可从本地只读工具 `layout_metadata` 取得相同结果。 [博客分享]({% post_url 2026-12-08-layouttk-layout-metadata %}) · [中文命令行与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html)
 
 ## 用 Python 组装掩模
 
