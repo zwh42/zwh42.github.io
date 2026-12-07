@@ -17,7 +17,7 @@ sitemap:
 software:
   name: layouttk
   url: /layouttk/
-  version: "0.5.0"
+  version: "0.5.1"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
@@ -32,7 +32,7 @@ software:
 
 真实版图示例提供可运行的 Python 代码和 KLayout 截图，包括单元阵列、波导栅格化、窗口裁剪与 NumPy/PyTorch 坐标编辑。[Python 图解工作流](https://layouttk.readthedocs.io/en/latest/zh-CN/python-visual-workflows.html)
 
-**当前稳定版 0.5.0** · [PyPI wheels 和源码](https://pypi.org/project/layouttk/0.5.0/#files) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+**当前稳定版 0.5.1** · [PyPI wheels 和源码](https://pypi.org/project/layouttk/0.5.1/#files) · [crates.io](https://crates.io/crates/layouttk/0.5.1)
 
 ## 处理 GDSII 和 OASIS 文件
 
@@ -173,4 +173,4 @@ Python 可用 `Layer(7, 0) + Layer(8, 0)` 组合成 `LayerSet`，直接传给 `L
 
 硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)，工具选型与常见问题见[与 gdspy、gdstk、KLayout 对比与 FAQ](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html)。
 
-layouttk 0.5.0 采用 [MIT 许可证](https://github.com/nanoOPC/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
+layouttk 0.5.1 采用 [MIT 许可证](https://github.com/nanoOPC/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)

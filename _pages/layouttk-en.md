@@ -17,7 +17,7 @@ sitemap:
 software:
   name: layouttk
   url: /layouttk/
-  version: "0.5.0"
+  version: "0.5.1"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
@@ -32,7 +32,7 @@ Explore SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL silicon photonics.
 
 Run the Python examples and compare your results with KLayout screenshots. Place cell arrays, rasterize waveguides, clip windows or edit layout coordinates with NumPy and PyTorch. [Illustrated Python workflows](https://layouttk.readthedocs.io/en/latest/python-visual-workflows.html)
 
-**Stable release 0.5.0** · [Python wheels and source on PyPI](https://pypi.org/project/layouttk/0.5.0/#files) · [crates.io](https://crates.io/crates/layouttk/0.5.0)
+**Stable release 0.5.1** · [Python wheels and source on PyPI](https://pypi.org/project/layouttk/0.5.1/#files) · [crates.io](https://crates.io/crates/layouttk/0.5.1)
 
 ## GDSII and OASIS file processing
 
@@ -156,4 +156,4 @@ Convert the Mona Lisa JPEG to grayscale with Pillow and use NumPy to select pixe
 
 [See the Python example on GitHub](https://github.com/nanoOPC/layouttk/blob/main/README.md#3-from-a-numpy-array-to-oasis) · [Download the OASIS file](https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](https://raw.githubusercontent.com/nanoOPC/layouttk/main/docs/downloads/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
-layouttk 0.5.0 uses the [MIT License](https://github.com/nanoOPC/layouttk/blob/main/LICENSE).
+layouttk 0.5.1 uses the [MIT License](https://github.com/nanoOPC/layouttk/blob/main/LICENSE).
