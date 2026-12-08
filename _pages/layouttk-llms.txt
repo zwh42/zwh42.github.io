@@ -19,7 +19,7 @@ Coordinates are integer database units. `dbu_nm` gives the length of one DBU in 
 
 - [layouttk 0.5.1 wheels and source](https://pypi.org/project/layouttk/0.5.1/#files): Install a downloaded wheel with `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl`.
 - [layouttk Python package on PyPI](https://pypi.org/project/layouttk/): Install with `python -m pip install layouttk` on CPython 3.11 or later.
-- [CLI installation](https://github.com/nanoOPC/layouttk#installation): Use Cargo or the Homebrew source build. Prebuilt binaries will appear on [GitHub Releases](https://github.com/nanoOPC/layouttk/releases) when available.
+- [CLI installation](https://github.com/nanoOPC/layouttk#installation): Use Cargo or the Homebrew source build. Download the Linux x86_64, macOS arm64, or Windows x64 archive from [GitHub Release v0.5.1](https://github.com/nanoOPC/layouttk/releases/tag/v0.5.1).
 - [Rust crate and CLI 0.5.1](https://crates.io/crates/layouttk/0.5.1): Rust package and CLI installation.
 - [Versioned Rust API](https://docs.rs/layouttk/0.5.1/layouttk/): API for the released crate.
 

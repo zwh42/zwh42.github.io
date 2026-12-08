@@ -71,7 +71,7 @@ Rust 项目可以运行 `cargo add layouttk` 添加依赖。需要交换 NumPy �
 
 使用 CPython 3.11 或更高版本时，可直接下载平台对应的 wheel，用 `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` 离线安装。核心版图操作无需第三方 Python 包。
 
-macOS arm64 和 Linux x86_64 可以通过 Homebrew 从源码构建 CLI。也可用 `cargo install layouttk --locked` 安装。预编译包发布后可从 [GitHub Releases](https://github.com/nanoOPC/layouttk/releases) 下载。
+macOS arm64 和 Linux x86_64 可以通过 Homebrew 从源码构建 CLI，也可用 `cargo install layouttk --locked` 安装。Linux x86_64、macOS arm64 和 Windows x64 的预编译包可从 [GitHub Release v0.5.1](https://github.com/nanoOPC/layouttk/releases/tag/v0.5.1) 下载。
 
 ```sh
 brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk

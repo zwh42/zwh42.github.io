@@ -19,7 +19,7 @@ cargo install layouttk --version 0.5.1 --locked
 layouttk inventory chip.oas --summary --format json
 ```
 
-把 `chip.oas` 换成手里的 GDSII 或 OASIS 文件。下面摘录示例报告中 `report` 的三个字段。
+预编译的 CLI 可直接下载。运行时，把 `chip.oas` 换成手里的 GDSII 或 OASIS 文件。下面摘录示例报告中 `report` 的三个字段。 [GitHub Release v0.5.1](https://github.com/nanoOPC/layouttk/releases/tag/v0.5.1)
 
 ```json
 {

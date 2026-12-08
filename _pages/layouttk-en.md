@@ -66,7 +66,7 @@ cargo install layouttk --locked
 
 For offline installation, download the wheel for your platform and run `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` with CPython 3.11 or newer. Core layout operations require no third-party Python packages.
 
-Use Homebrew to build the CLI on Apple Silicon macOS or Linux x86_64, or run `cargo install layouttk --locked`. Prebuilt packages will be listed on [GitHub Releases](https://github.com/nanoOPC/layouttk/releases) when available.
+Use Homebrew to build the CLI on Apple Silicon macOS or Linux x86_64, or run `cargo install layouttk --locked`. Download prebuilt packages for Linux x86_64, macOS arm64, and Windows x64 from [GitHub Release v0.5.1](https://github.com/nanoOPC/layouttk/releases/tag/v0.5.1).
 
 ```sh
 brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk
