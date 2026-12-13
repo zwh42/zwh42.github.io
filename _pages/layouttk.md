@@ -10,14 +10,14 @@ permalink: /layouttk/
 prose: true
 seo_title: "layouttk｜GDSII 与 OASIS 版图文件处理"
 description: "用 Python 生成硅光器件与掩模测试图形，在原生桌面查看器中审阅 GDSII 和 OASIS 版图，借助 CLI 或 MCP 预检转换并核对交付文件。"
-img: layouttk/social.png
+img: layouttk/banner.jpg
 image_alt: "layouttk，GDSII 与 OASIS 版图工具"
 sitemap:
   lastmod: 2026-12-13
 software:
   name: layouttk
   url: /layouttk/
-  version: "0.6.0"
+  version: "0.7.0"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
@@ -30,12 +30,13 @@ software:
 
 [简体中文手册](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [PyPI 上的 layouttk](https://pypi.org/project/layouttk/) · [GitHub 源码](https://github.com/nanoOPC/layouttk)
 
-**当前版本 0.6.0** · [桌面预览版和 CLI 下载](https://github.com/nanoOPC/layouttk/releases/tag/v0.6.0) · [Python wheel 和源码](https://pypi.org/project/layouttk/0.6.0/#files) · [Rust 库](https://crates.io/crates/layouttk/0.6.0)
+**当前版本 0.7.0** · [桌面预览版和 CLI 下载](https://github.com/nanoOPC/layouttk/releases/tag/v0.7.0) · [Python wheel 和源码](https://pypi.org/project/layouttk/0.7.0/#files) · [Rust 库](https://crates.io/crates/layouttk/0.7.0)
 
 ## 从一份硅光版图开始
 
-在 macOS、Windows 或 Linux 的[原生桌面查看器](https://layouttk.readthedocs.io/en/latest/zh-CN/desktop.html)里打开 SiEPIC openEBL 干涉仪。单独显示 `1/0` 层查看波导，再打开 `1/10` 层查看端口标记。点选波导即可追溯实例路径。当前桌面预览版只读，可量测距离、预检格式转换、定位两个版本之间的几何或文字变化。
+在 macOS、Windows 或 Linux 的[原生桌面查看器](https://layouttk.readthedocs.io/en/latest/zh-CN/desktop.html)里打开 SiEPIC openEBL 干涉仪。单独显示 `1/0` 层查看波导，再打开 `1/10` 层查看端口标记。点选波导即可追溯实例路径。macOS 还可新建设计并导出 GDSII 或 OASIS。桌面预览版可量测距离、预检格式转换、定位两个版本之间的几何或文字变化。
 
+* 用[空间查询或 KLayout 规则检查版图](https://layouttk.readthedocs.io/en/latest/zh-CN/engineering.html)，通过 `layouttk-flow` 重复执行 JSON 任务。通过 MCP 导出文件需显式指定 `--output-root` 并提供输入文件摘要。
 * 用 `layouttk.photonics` [按端口连接光子器件](https://layouttk.readthedocs.io/en/latest/zh-CN/photonics-design.html)，生成耦合间隙为 150、200、250 nm 的微环，从两种文件格式读回 PinRec 标记。
 * 用 `layouttk.patterns` [生成线宽与间距测试图形](https://layouttk.readthedocs.io/en/latest/zh-CN/test-patterns.html)，将原件分别与两份副本比较，定位改名的标签和面积不变的 1 nm 位移。
 * 用 `layouttk.handoff` [核对交付清单](https://layouttk.readthedocs.io/en/latest/zh-CN/handoff.html)，按所选工艺和外部检查记录核对文件摘要、顶层、网格与层表。流片签核仍需单独完成。
@@ -77,7 +78,7 @@ Rust 项目可以运行 `cargo add layouttk` 添加依赖。需要交换 NumPy �
 
 使用 CPython 3.11 或更高版本时，可直接下载平台对应的 wheel，用 `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` 离线安装。核心版图操作无需第三方 Python 包。
 
-macOS arm64 和 Linux x86_64 可以通过 Homebrew 从源码构建 CLI，也可用 `cargo install layouttk --locked` 安装。Linux x86_64、macOS arm64 和 Windows x64 的预编译包可从 [GitHub Release v0.6.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.6.0) 下载。
+macOS arm64 和 Linux x86_64 可以通过 Homebrew 安装 CLI，也可用 `cargo install layouttk --locked` 安装。Linux x86_64、macOS arm64 和 Windows x64 的预编译包可从 [GitHub Release v0.7.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.7.0) 下载。
 
 ```sh
 brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk
@@ -131,7 +132,7 @@ layouttk inventory pad.oas --summary --format json
 
 JSON 中的 `report.dbu_nm` 给出每个 DBU 的纳米数，`report.top_cells` 列出顶层单元，`report.layers` 给出图层二元编号及匹配的 OASIS 内嵌名称。[元数据示例]({% post_url 2026-12-08-layouttk-layout-metadata %})
 
-执行 `python -m pip install "layouttk[mcp]"`，按[中文命令行与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html)配置本地文件根目录。三个只读工具分别用于读取摘要（`layout_metadata`）、预检格式（`layout_check`）和比较版图（`layout_verify`）。转换前查看 `report.can_write`，核验后分别查看 `geometry_equal` 和 `stored_equal`。
+执行 `python -m pip install "layouttk[mcp]"`，按[中文命令行与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html)配置本地文件根目录。默认只读的工具支持读取摘要（`layout_metadata`）、预检格式（`layout_check`）和比较版图（`layout_verify`）。转换前查看 `report.can_write`，核验后分别查看 `geometry_equal` 和 `stored_equal`。
 
 ## 用 Python 组装掩模
 
@@ -183,4 +184,4 @@ Python 可用 `Layer(7, 0) + Layer(8, 0)` 组合成 `LayerSet`，直接传给 `L
 
 硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)，工具选型与常见问题见[与 gdspy、gdstk、KLayout 对比与 FAQ](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html)。
 
-layouttk 0.6.0 采用 [MIT 许可证](https://github.com/nanoOPC/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
+layouttk 0.7.0 采用 [MIT 许可证](https://github.com/nanoOPC/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)

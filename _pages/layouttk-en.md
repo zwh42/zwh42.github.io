@@ -10,14 +10,14 @@ permalink: /layouttk/en/
 prose: true
 seo_title: "layouttk | GDSII and OASIS File Processing"
 description: "Create and verify GDSII and OASIS layouts with Python, Rust, the CLI or MCP. Inspect photonic circuits and compare files in the native desktop viewer."
-img: layouttk/social.png
+img: layouttk/banner.jpg
 image_alt: "layouttk, a GDSII and OASIS layout toolkit"
 sitemap:
   lastmod: 2026-12-13
 software:
   name: layouttk
   url: /layouttk/
-  version: "0.6.0"
+  version: "0.7.0"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
@@ -30,12 +30,13 @@ Create a test mask in Python, inspect a photonic circuit on the desktop, or comp
 
 [English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [layouttk on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/nanoOPC/layouttk)
 
-**Release 0.6.0** · [Desktop preview and CLI downloads](https://github.com/nanoOPC/layouttk/releases/tag/v0.6.0) · [Python wheels and source](https://pypi.org/project/layouttk/0.6.0/#files) · [Rust crate](https://crates.io/crates/layouttk/0.6.0)
+**Release 0.7.0** · [Desktop preview and CLI downloads](https://github.com/nanoOPC/layouttk/releases/tag/v0.7.0) · [Python wheels and source](https://pypi.org/project/layouttk/0.7.0/#files) · [Rust crate](https://crates.io/crates/layouttk/0.7.0)
 
 ## Inspect a photonic circuit
 
-Open the SiEPIC openEBL interferometer in the [native desktop viewer](https://layouttk.readthedocs.io/en/latest/desktop.html) for macOS, Windows or Linux. Isolate layer `1/0` to inspect the waveguides, then show `1/10` to locate the pins. Pick a waveguide to trace its instance path. The read-only preview can measure distances, check conversion limits and jump to geometry or label changes between files.
+Open the SiEPIC openEBL interferometer in the [native desktop viewer](https://layouttk.readthedocs.io/en/latest/desktop.html) for macOS, Windows or Linux. Isolate layer `1/0` to inspect the waveguides, then show `1/10` to locate the pins. Pick a waveguide to trace its instance path. On macOS you can also create a design and export GDSII or OASIS. The desktop preview can measure distances, check conversion limits and jump to geometry or label changes between files.
 
+* [Check a design](https://layouttk.readthedocs.io/en/latest/engineering.html) with spatial queries or optional KLayout rules. Run a repeatable JSON job with `layouttk-flow`. MCP export requires an explicit `--output-root` and input digest.
 * [Connect photonic components](https://layouttk.readthedocs.io/en/latest/photonics-design.html) with `layouttk.photonics`. Generate rings with 150, 200 and 250 nm coupling gaps and read the PinRec markers back from both formats.
 * [Generate line and space patterns](https://layouttk.readthedocs.io/en/latest/test-patterns.html) with `layouttk.patterns`. Compare the original against two variants to find a changed label and a 1 nm shift that leaves the area unchanged.
 * [Check a delivery manifest](https://layouttk.readthedocs.io/en/latest/handoff.html) with `layouttk.handoff`. Match the file digest, top cell, grid and layer list to the declared process and external reports. Foundry signoff remains a separate step.
@@ -72,7 +73,7 @@ cargo install layouttk --locked
 
 For offline installation, download the wheel for your platform and run `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` with CPython 3.11 or newer. Core layout operations require no third-party Python packages.
 
-Use Homebrew to build the CLI on Apple Silicon macOS or Linux x86_64, or run `cargo install layouttk --locked`. Download prebuilt packages for Linux x86_64, macOS arm64, and Windows x64 from [GitHub Release v0.6.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.6.0).
+Use Homebrew to install the CLI on Apple Silicon macOS or Linux x86_64, or run `cargo install layouttk --locked`. Download prebuilt packages for Linux x86_64, macOS arm64, and Windows x64 from [GitHub Release v0.7.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.7.0).
 
 ```sh
 brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk
@@ -124,7 +125,7 @@ layouttk inventory pad.oas --summary --format json
 
 Read the grid in nanometres from `report.dbu_nm`, root names from `report.top_cells`, and layer pairs and embedded OASIS names from `report.layers`.
 
-Install `python -m pip install "layouttk[mcp]"` and [configure a local file root](https://layouttk.readthedocs.io/en/latest/command-line.html#read-the-same-metadata-over-mcp). The read-only tools are `layout_metadata` for the same summary, `layout_check` for format preflight and `layout_verify` for comparisons. Check `report.can_write` before converting and read both `geometry_equal` and `stored_equal` after comparison.
+Install `python -m pip install "layouttk[mcp]"` and [configure a local file root](https://layouttk.readthedocs.io/en/latest/command-line.html#read-the-same-metadata-over-mcp). Read-only tools include `layout_metadata` for the same summary, `layout_check` for format preflight and `layout_verify` for comparisons. Check `report.can_write` before converting and read both `geometry_equal` and `stored_equal` after comparison.
 
 ## Assemble a mask in Python
 
@@ -166,4 +167,4 @@ Convert the Mona Lisa JPEG to grayscale with Pillow and use NumPy to select pixe
 
 [See the Python example on GitHub](https://github.com/nanoOPC/layouttk/blob/main/README.md#3-from-a-numpy-array-to-oasis) · [Download the OASIS file](https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](https://raw.githubusercontent.com/nanoOPC/layouttk/main/docs/downloads/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
-layouttk 0.6.0 uses the [MIT License](https://github.com/nanoOPC/layouttk/blob/main/LICENSE).
+layouttk 0.7.0 uses the [MIT License](https://github.com/nanoOPC/layouttk/blob/main/LICENSE).
