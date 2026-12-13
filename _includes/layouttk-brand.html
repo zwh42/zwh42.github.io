@@ -1,0 +1,11 @@
+{% assign layouttk_brand = 'https://raw.githubusercontent.com/nanoOPC/layouttk/main/brand/' %}
+<style>
+  /* A saved site theme can differ from the system setting used by picture. */
+  html[data-theme="dark"] .layouttk-lockup img { content: url("{{ layouttk_brand }}lockup-dark.png"); }
+  html[data-theme="light"] .layouttk-lockup img { content: url("{{ layouttk_brand }}lockup-light.png"); }
+  .prose .layouttk-lockup img { max-width: 100%; height: auto; margin: 0 0 24px; }
+</style>
+<picture class="layouttk-lockup">
+  <source media="(prefers-color-scheme: dark)" srcset="{{ layouttk_brand }}lockup-dark.png">
+  <img src="{{ layouttk_brand }}lockup-light.png" width="272" height="68" alt="layouttk">
+</picture>
