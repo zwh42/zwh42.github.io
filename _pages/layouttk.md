@@ -17,7 +17,7 @@ sitemap:
 software:
   name: layouttk
   url: /layouttk/
-  version: "0.7.0"
+  version: "0.8.0"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
@@ -30,7 +30,7 @@ software:
 
 [简体中文手册](https://layouttk.readthedocs.io/en/latest/zh-CN/) · [English](/layouttk/en/) · [PyPI 上的 layouttk](https://pypi.org/project/layouttk/) · [GitHub 源码](https://github.com/nanoOPC/layouttk)
 
-**当前版本 0.7.0** · [桌面预览版和 CLI 下载](https://github.com/nanoOPC/layouttk/releases/tag/v0.7.0) · [Python wheel 和源码](https://pypi.org/project/layouttk/0.7.0/#files) · [Rust 库](https://crates.io/crates/layouttk/0.7.0)
+**当前版本 0.8.0** · [桌面预览版和 CLI 下载](https://github.com/nanoOPC/layouttk/releases/tag/v0.8.0) · [Python wheel 和源码](https://pypi.org/project/layouttk/0.8.0/#files) · [Rust 库](https://crates.io/crates/layouttk/0.8.0)
 
 ## 从一份硅光版图开始
 
@@ -78,7 +78,7 @@ Rust 项目可以运行 `cargo add layouttk` 添加依赖。需要交换 NumPy �
 
 使用 CPython 3.11 或更高版本时，可直接下载平台对应的 wheel，用 `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` 离线安装。核心版图操作无需第三方 Python 包。
 
-macOS arm64 和 Linux x86_64 可以通过 Homebrew 安装 CLI，也可用 `cargo install layouttk --locked` 安装。Linux x86_64、macOS arm64 和 Windows x64 的预编译包可从 [GitHub Release v0.7.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.7.0) 下载。
+macOS arm64 和 Linux x86_64 可以通过 Homebrew 安装 CLI，也可用 `cargo install layouttk --locked` 安装。Linux x86_64、macOS arm64 和 Windows x64 的预编译包可从 [GitHub Release v0.8.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.8.0) 下载。
 
 ```sh
 brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk
@@ -134,6 +134,8 @@ JSON 中的 `report.dbu_nm` 给出每个 DBU 的纳米数，`report.top_cells` �
 
 执行 `python -m pip install "layouttk[mcp]"`，按[中文命令行与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html)配置本地文件根目录。默认只读的工具支持读取摘要（`layout_metadata`）、预检格式（`layout_check`）和比较版图（`layout_verify`）。转换前查看 `report.can_write`，核验后分别查看 `geometry_equal` 和 `stored_equal`。
 
+macOS、Windows 和 Linux 桌面版均可检查所有单元的存储记录，预演修复和优化，保留原文件。自动化任务可用 `layout_doctor` 预演。启用 `--output-root` 后，向 `layout_export` 提供输入文件的 SHA-256 即可[导出新文件](https://layouttk.readthedocs.io/en/latest/zh-CN/engineering.html)。`layout_query` 默认展开上限现为 10 万。
+
 ## 用 Python 组装掩模
 
 `layouttk.shapes` 生成圆盘、环等区域。`layouttk.templates` 可放置紧凑的器件阵列、对准标记和游标。示例会重新读入 GDSII 和 OASIS 文件，核对单元依赖、范围和面积。[层级掩模示例](https://layouttk.readthedocs.io/en/latest/zh-CN/python-workflows.html)
@@ -184,4 +186,4 @@ Python 可用 `Layer(7, 0) + Layer(8, 0)` 组合成 `LayerSet`，直接传给 `L
 
 硅光场景可参考[端口、曲线与仿真交付](https://layouttk.readthedocs.io/en/latest/zh-CN/silicon-photonics.html)，工具选型与常见问题见[与 gdspy、gdstk、KLayout 对比与 FAQ](https://layouttk.readthedocs.io/en/latest/zh-CN/alternatives.html)。
 
-layouttk 0.7.0 采用 [MIT 许可证](https://github.com/nanoOPC/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
+layouttk 0.8.0 采用 [MIT 许可证](https://github.com/nanoOPC/layouttk/blob/main/LICENSE)。[AI 与自动化工具文档索引](/layouttk/llms.txt) · [AI 完整单文件参考 (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
