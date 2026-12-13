@@ -124,9 +124,10 @@ descriptions = project_routes.map do |lang, route|
   check(title.include?('GDSII') && title.include?('OASIS'), "layouttk search title on #{route}")
   check(project.at_css('meta[property="og:title"]')['content'] == title, "layouttk share title on #{route}")
   image = URI(project.at_css('meta[property="og:image"]')['content'])
-  check(image.path == '/assets/img/layouttk/social.png' && File.file?(File.join(root, image.path)), "layouttk share image on #{route}")
-  check(project.at_css('picture.layouttk-lockup source[media="(prefers-color-scheme: dark)"][srcset$="/brand/lockup-dark.png"]') &&
-        project.at_css('picture.layouttk-lockup img[alt="layouttk"][src$="/brand/lockup-light.png"]'), "layouttk theme variants on #{route}")
+  check(image.path == '/assets/img/layouttk/banner.jpg' && File.file?(File.join(root, image.path)), "layouttk share image on #{route}")
+  banner = project.at_css('img[alt="layouttk"][src$="/assets/img/layouttk/banner.jpg"]')
+  check(banner && URI(banner['src']).path == image.path && banner['width'] == '1600' && banner['height'] == '900',
+        "layouttk page and share banner agree on #{route}")
   schema = JSON.parse(project.at_css('script[type="application/ld+json"]').text)
   check(schema.dig('mainEntity', '@type') == 'SoftwareSourceCode', "layouttk structured data on #{route}")
   check(schema.dig('mainEntity', '@id') == project_url + '#software', "shared layouttk software identity on #{route}")
