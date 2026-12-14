@@ -17,7 +17,7 @@ sitemap:
 software:
   name: layouttk
   url: /layouttk/
-  version: "0.8.0"
+  version: "0.9.0"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/nanoOPC/layouttk
   license: https://spdx.org/licenses/MIT.html
@@ -30,7 +30,7 @@ Create a test mask in Python, inspect a photonic circuit on the desktop, or comp
 
 [English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [layouttk on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/nanoOPC/layouttk)
 
-**Release 0.8.0** · [Desktop preview and CLI downloads](https://github.com/nanoOPC/layouttk/releases/tag/v0.8.0) · [Python wheels and source](https://pypi.org/project/layouttk/0.8.0/#files) · [Rust crate](https://crates.io/crates/layouttk/0.8.0)
+**Release 0.9.0** · [Desktop preview and CLI downloads](https://github.com/nanoOPC/layouttk/releases/tag/v0.9.0) · [Python wheels and source](https://pypi.org/project/layouttk/0.9.0/#files) · [Rust crate](https://crates.io/crates/layouttk/0.9.0)
 
 ## Inspect a photonic circuit
 
@@ -73,7 +73,9 @@ cargo install layouttk --locked
 
 For offline installation, download the wheel for your platform and run `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` with CPython 3.11 or newer. Core layout operations require no third-party Python packages.
 
-Use Homebrew to install the CLI on Apple Silicon macOS or Linux x86_64, or run `cargo install layouttk --locked`. Download prebuilt packages for Linux x86_64, macOS arm64, and Windows x64 from [GitHub Release v0.8.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.8.0).
+After npm approval, use Node.js 18 or later to run `npx layouttk@0.9.0 --version` to try the [CLI on npm](https://www.npmjs.com/package/layouttk).
+
+Use Homebrew to install the CLI on Apple Silicon macOS or Linux x86_64, or run `cargo install layouttk --locked`. Download prebuilt packages for Linux x86_64, macOS arm64, and Windows x64 from [GitHub Release v0.9.0](https://github.com/nanoOPC/layouttk/releases/tag/v0.9.0).
 
 ```sh
 brew tap nanoopc/layouttk https://github.com/nanoOPC/layouttk
@@ -112,6 +114,8 @@ layouttk clip pad.oas roi.oas --top TOP --layer 7/0 --window 2100,3100,2600,3400
 ```
 
 Clipping produces flat geometry by default. Add `--keep-hierarchy` to preserve subcells and compact regular sub-arrays strictly inside the window. In the example above, enlarge the window to `1900,2900,3100,3600` and add the flag to retain the reference to `PAD` in `WIN_1`.
+
+To clip the same file repeatedly, add `--index pad.lti` to the command above. Reuse the index with a different window and output filename. In Python, use `ClipIndex`. In MCP, preview windows with `layout_clip`. Keep indexes on trusted local storage because they contain layout geometry. See [indexed clipping and export](https://layouttk.readthedocs.io/en/latest/engineering.html).
 
 [CLI reference](https://layouttk.readthedocs.io/en/latest/command-line.html) · [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html) · [vs gdspy / gdstk / KLayout](https://layouttk.readthedocs.io/en/latest/alternatives.html) · [Silicon photonics](https://layouttk.readthedocs.io/en/latest/silicon-photonics.html) · [AI documentation index](/layouttk/llms.txt) · [Full AI context (`llms-full.txt`)](https://layouttk.readthedocs.io/en/latest/llms-full.txt)
 
@@ -169,4 +173,4 @@ Convert the Mona Lisa JPEG to grayscale with Pillow and use NumPy to select pixe
 
 [See the Python example on GitHub](https://github.com/nanoOPC/layouttk/blob/main/README.md#3-from-a-numpy-array-to-oasis) · [Download the OASIS file](https://raw.githubusercontent.com/nanoOPC/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](https://raw.githubusercontent.com/nanoOPC/layouttk/main/docs/downloads/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
-layouttk 0.8.0 uses the [MIT License](https://github.com/nanoOPC/layouttk/blob/main/LICENSE).
+layouttk 0.9.0 uses the [MIT License](https://github.com/nanoOPC/layouttk/blob/main/LICENSE).
