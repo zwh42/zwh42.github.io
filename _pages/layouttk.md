@@ -103,6 +103,8 @@ layouttk-skill check .agents/skills
 layouttk-mcp --root review --print-config
 ```
 
+需要用 `layout_drc` 检查几何规则时，在服务所在环境运行 `python -m pip install "layouttk[mcp,drc]==0.10.0"`，再重启 Python 服务。[MCPB 0.10.0 扩展](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zwh42%2Flayouttk/versions/0.10.0)使用基础 MCP 依赖，预演裁图与读取 KLayout 标记均可直接使用。
+
 先读 `layouttk://session` 查看权限，让 Agent 统计图层，再用 `layout_svg` 预演裁图。[接入指南](https://layouttk.readthedocs.io/en/latest/zh-CN/agents.html)提供完整参数、导出权限和示例。[离线 Skill](/assets/files/layouttk-agent-examples.zip)包含六组中英文练习。
 
 ## 安装

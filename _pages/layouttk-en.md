@@ -103,6 +103,8 @@ layouttk-skill check .agents/skills
 layouttk-mcp --root review --print-config
 ```
 
+For `layout_drc`, run `python -m pip install "layouttk[mcp,drc]==0.10.0"` in the server environment and restart the Python server. The [MCPB 0.10.0 extension](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zwh42%2Flayouttk/versions/0.10.0) uses the base MCP dependencies. It can preview clips and read KLayout markers without the optional rule engine.
+
 Read `layouttk://session` and ask the agent to scan the layers before previewing a clip with `layout_svg`. See [permissions and examples](https://layouttk.readthedocs.io/en/latest/agents.html). The [offline Skill](/assets/files/layouttk-agent-examples.zip) includes six exercises in English and Chinese.
 
 ## Install
