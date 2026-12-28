@@ -10,7 +10,13 @@ sitemap:
 
 Coordinates are integer database units. `dbu_nm` gives the length of one DBU in nanometres. Layer selectors are `(layer, datatype)`. A Python `Cell.region()` query returns placed filled material. `PolygonBatch.from_layout()` exports local stored polygons. Use the target encoder's diagnostics before format conversion and verify geometry and metadata after reading back the output.
 
-## layouttk 0.10.0
+## Bilingual desktop and offline review
+
+- [Try the public SiEPIC MZI in your browser](https://zwh42.github.io/assets/files/layouttk-review.html). The desktop apps and this self-contained page support English and Simplified Chinese.
+- Press R and drag to copy integer DBU corners or `layout_svg` arguments. Validate the original, approved input with `layout_scan` before supplying a relative `path`. The page includes hidden geometry. Send a clipped SVG to share only the selected region.
+- [Release notes and downloads](https://github.com/zwh42/layouttk/releases/tag/v0.11.0) · [中文版桌面手册](https://layouttk.readthedocs.io/en/latest/zh-CN/desktop.html)
+
+## layouttk 0.11.0
 
 - [Window clips and polygon edits](https://layouttk.readthedocs.io/en/latest/layout-exchange.html) · [中文实操指南](https://layouttk.readthedocs.io/en/latest/zh-CN/layout-exchange.html)
 - [Industry and forum research](https://layouttk.readthedocs.io/en/latest/industry-workflows.html) · [产业调研](https://layouttk.readthedocs.io/en/latest/zh-CN/industry-workflows.html)
@@ -18,11 +24,11 @@ Coordinates are integer database units. `dbu_nm` gives the length of one DBU in 
 - To edit one placement, keep Only Here selected. Use `edit_polygon_at` in Python or a CLI edit request. In Flow or MCP pass a top-level record path from a placed query as `occurrence` alongside `polygon_edit` in preflight and export. Do not combine a path with `confirm_shared=true`.
 - MCP defaults to read-only. Start with `layout_layers`, `layout_markers` or `layout_polygon`. Use `layout_svg` for a drawing with a two-corner `svg_window`. Use `layout_clip` for layout data. Check `layout_check` diagnostics and shared placements. For new files use `layout_export` with an enabled output root, original options and matching SHA-256 values.
 
-- [Agent setup](https://layouttk.readthedocs.io/en/latest/agents.html) · [中文接入指南](https://layouttk.readthedocs.io/en/latest/zh-CN/agents.html) · [Read-only MCPB](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0.mcpb) · [Offline Skill](https://zwh42.github.io/assets/files/layouttk-agent-examples.zip)
-- [MCP Registry · io.github.zwh42/layouttk](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zwh42%2Flayouttk/versions/0.10.0). Use the Python server with `python -m pip install "layouttk[mcp,drc]==0.10.0"` for `layout_drc`. The read-only MCPB omits the optional KLayout rule backend.
+- [Agent setup](https://layouttk.readthedocs.io/en/latest/agents.html) · [中文接入指南](https://layouttk.readthedocs.io/en/latest/zh-CN/agents.html) · [Read-only MCPB](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0.mcpb) · [Offline Skill](https://zwh42.github.io/assets/files/layouttk-agent-examples.zip)
+- [MCP Registry · io.github.zwh42/layouttk](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zwh42%2Flayouttk/versions/0.11.0). Use the Python server with `python -m pip install "layouttk[mcp,drc]==0.11.0"` for `layout_drc`. The read-only MCPB omits the optional KLayout rule backend.
 - Start `layouttk-mcp --root review --print-config` for configuration. Read `layouttk://session`, `layouttk://skill` and `layouttk://examples/en` or `layouttk://examples/zh-CN`. Run `layouttk-skill install .agents/skills` in a fresh project and `layouttk-skill check .agents/skills` to verify it.
 - Count stored shapes and labels with `layouttk view scan INPUT --format json`, `scan_layers` or `layout_scan`. Review only explicit pairs with `--read-layers` or `read_layers=true` for an SVG. Reopen the complete file for editing or verification.
-- [Offline release with installers, CLI, wheels, manuals, checks and sample layouts](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0-offline.zip) · [SHA256SUMS](https://github.com/zwh42/layouttk/releases/download/v0.10.0/SHA256SUMS)
+- [Offline release with installers, CLI, wheels, manuals, checks and sample layouts](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0-offline.zip) · [SHA256SUMS](https://github.com/zwh42/layouttk/releases/download/v0.11.0/SHA256SUMS)
 
 ## Full AI context
 
@@ -31,16 +37,16 @@ Coordinates are integer database units. `dbu_nm` gives the length of one DBU in 
 
 ## Stable release
 
-- [layouttk 0.10.0 wheels and source](https://pypi.org/project/layouttk/0.10.0/#files): Install a downloaded wheel with `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl`.
+- [layouttk 0.11.0 wheels and source](https://pypi.org/project/layouttk/0.11.0/#files): Install a downloaded wheel with `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl`.
 - [layouttk Python package on PyPI](https://pypi.org/project/layouttk/): Install with `python -m pip install layouttk` on CPython 3.11 or later.
-- [Node.js CLI](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0.tgz) · `npm install -g ./layouttk-0.10.0.tgz` with Node.js 18 or later.
-- [CLI installation](https://github.com/zwh42/layouttk#installation): Use Cargo or the Homebrew tap. Download the Linux and macOS (x86_64 or ARM64), or Windows x64 archive from [GitHub Release v0.10.0](https://github.com/zwh42/layouttk/releases/tag/v0.10.0).
-- [Rust crate and CLI 0.10.0](https://crates.io/crates/layouttk/0.10.0): Rust package and CLI installation.
-- [Versioned Rust API](https://docs.rs/layouttk/0.10.0/layouttk/): API for the released crate.
+- [Node.js CLI](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0.tgz) · `npm install -g ./layouttk-0.11.0.tgz` with Node.js 18 or later.
+- [CLI installation](https://github.com/zwh42/layouttk#installation): Use Cargo or the Homebrew tap. Download the Linux and macOS (x86_64 or ARM64), or Windows x64 archive from [GitHub Release v0.11.0](https://github.com/zwh42/layouttk/releases/tag/v0.11.0).
+- [Rust crate and CLI 0.11.0](https://crates.io/crates/layouttk/0.11.0): Rust package and CLI installation.
+- [Versioned Rust API](https://docs.rs/layouttk/0.11.0/layouttk/): API for the released crate.
 
 ## Design and review
 
-- [Native desktop editor](https://layouttk.readthedocs.io/en/latest/desktop.html) · [中文审图指南](https://layouttk.readthedocs.io/en/latest/zh-CN/desktop.html). Download the macOS, Windows or Linux package from [GitHub Releases](https://github.com/zwh42/layouttk/releases/tag/v0.10.0). Inspect hierarchy, measure distances, check encodability and locate changes. Comparison includes hidden layers.
+- [Native desktop editor](https://layouttk.readthedocs.io/en/latest/desktop.html) · [中文审图指南](https://layouttk.readthedocs.io/en/latest/zh-CN/desktop.html). Download the macOS, Windows or Linux package from [GitHub Releases](https://github.com/zwh42/layouttk/releases/tag/v0.11.0). Inspect hierarchy, measure distances, check encodability and locate changes. Comparison includes hidden layers.
 - [Silicon photonics design](https://layouttk.readthedocs.io/en/latest/photonics-design.html) · [中文器件指南](https://layouttk.readthedocs.io/en/latest/zh-CN/photonics-design.html). Use `layouttk.photonics` to connect waveguides, tapers and bends by port, generate ring sweeps and check PinRec and DevRec markers.
 - [Line and space matrix](https://layouttk.readthedocs.io/en/latest/test-patterns.html) · [中文测试图形](https://layouttk.readthedocs.io/en/latest/zh-CN/test-patterns.html). Use `layouttk.patterns.line_space_matrix()` to build a test layout and a parameter manifest.
 - [Delivery checklist](https://layouttk.readthedocs.io/en/latest/handoff.html) · [中文交付清单](https://layouttk.readthedocs.io/en/latest/zh-CN/handoff.html). Use `layouttk.handoff` to match layout digests, top cells, grids, layers and caller-supplied verification records. Process signoff requires external verification.
@@ -55,13 +61,13 @@ Coordinates are integer database units. `dbu_nm` gives the length of one DBU in 
 - [Simplified Chinese manual](https://layouttk.readthedocs.io/en/latest/zh-CN/): Chinese CLI and Python reference, migration, interoperability, and raster guides.
 - [Getting started](https://layouttk.readthedocs.io/en/latest/getting-started.html): Create both formats and check them in KLayout.
 - [GDSII and OASIS layout gallery](https://layouttk.readthedocs.io/en/latest/gallery.html): Reproducible SKY130, ASAP7, IHP SG13G2, Caravel and SiEPIC openEBL examples. [Simplified Chinese gallery](https://layouttk.readthedocs.io/en/latest/zh-CN/gallery.html).
-- [Indexed clipping in 0.10.0](https://layouttk.readthedocs.io/en/latest/engineering.html) · Reuse a trusted local snapshot with `clip --index` or Python `ClipIndex`. Preview windows through MCP `layout_clip`. Use `layout_export` with the input digest and a fresh filename under an enabled output root.
+- [Indexed clipping in 0.11.0](https://layouttk.readthedocs.io/en/latest/engineering.html) · Reuse a trusted local snapshot with `clip --index` or Python `ClipIndex`. Preview windows through MCP `layout_clip`. Use `layout_export` with the input digest and a fresh filename under an enabled output root.
 - [Command line](https://layouttk.readthedocs.io/en/latest/command-line.html): Inspect `.gds` and `.oas` files with `inventory`, select layer and datatype pairs with `extract --layer`, and verify deliveries. Use `gds index` to inspect stored GDSII record offsets. Use `clip --keep-hierarchy` to retain subcells and compact regular sub-arrays strictly inside the window. Discover commands with `layouttk describe --json`. Use `--format json` for a single versioned report or `layouttk batch` for an ordered JSONL job. Read the built-in manual with `layouttk guide --lang en` or `layouttk guide --lang zh-CN`.
-- [Structured layout metadata](https://layouttk.readthedocs.io/en/latest/command-line.html#inventory-and-verify-a-handoff): With layouttk 0.10.0, run `layouttk inventory chip.oas --summary --format json` or call the optional MCP tool `layout_metadata` with `{"path":"chip.oas"}`. Read nanometres per DBU, top-cell names, layer/type pairs, and embedded OASIS names. [中文 CLI 与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html).
+- [Structured layout metadata](https://layouttk.readthedocs.io/en/latest/command-line.html#inventory-and-verify-a-handoff): With layouttk 0.11.0, run `layouttk inventory chip.oas --summary --format json` or call the optional MCP tool `layout_metadata` with `{"path":"chip.oas"}`. Read nanometres per DBU, top-cell names, layer/type pairs, and embedded OASIS names. [中文 CLI 与 MCP 指南](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html).
 - [Convert OASIS to GDSII](https://layouttk.readthedocs.io/en/latest/command-line.html#convert-oasis-to-gdsii): Run `layouttk check input.oas --to gds --json` before `layouttk convert input.oas output.gds`. Check `geometry_equal` and `stored_equal` separately with `verify`. [中文](https://layouttk.readthedocs.io/en/latest/zh-CN/command-line.html#oasis-gdsii).
 - [Public layout examples for AI agents](https://layouttk.readthedocs.io/en/latest/public-layouts.html): Generate ASAP7 OASIS, render a SiEPIC submission with Pi, and add per-pattern bounding boxes with OpenCode. The guide includes commands and expected results. [Simplified Chinese](https://layouttk.readthedocs.io/en/latest/zh-CN/public-layouts.html).
 - [Open layout test fixtures](https://github.com/zwh42/layouttk/tree/main/tests/fixtures/public_layouts): Pinned OASIS and GDSII samples from SiEPIC, ASAP7, SKY130, IHP and Caravel, with upstream licenses and SHA-256 hashes.
-- [Offline agent examples](https://raw.githubusercontent.com/zwh42/layouttk/main/docs/downloads/layouttk-agent-examples.zip): English and Simplified Chinese prompts, commands, and sample inputs for layer extraction, hierarchical photonics clipping, delivery verification, JSONL jobs, and a runnable Python mask template using layouttk 0.10.0.
+- [Offline agent examples](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-agent-examples.zip): English and Simplified Chinese prompts, commands, and sample inputs for layer extraction, hierarchical photonics clipping, delivery verification, JSONL jobs, and a runnable Python mask template using layouttk 0.11.0.
 - [Convert an image or NumPy mask to OASIS](https://layouttk.readthedocs.io/en/latest/raster-images.html#turn-the-mona-lisa-into-an-oasis-layout): Write a two-dimensional array with `raster.add_mask()`. The offline ZIP includes `layouttk/assets/mona-lisa/image_to_oasis.py`, the public-domain JPEG, the generated OASIS file, and the PNG rendered from it. The script verifies the OASIS round trip after `layouttk[image]` is installed.
 - [Python API](https://layouttk.readthedocs.io/en/latest/python-api.html): Signatures, coordinate grids and data ownership. Compose layer filters with `LayerSet` and use `Region` for placed geometry.
 - [Python workflows](https://layouttk.readthedocs.io/en/latest/python-workflows.html): KLayout checks, NumPy/PyTorch exchange, and hierarchical mask construction with `layouttk.shapes` and `layouttk.templates`. [Simplified Chinese workflows](https://layouttk.readthedocs.io/en/latest/zh-CN/python-workflows.html).

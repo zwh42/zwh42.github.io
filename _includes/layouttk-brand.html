@@ -1,1 +1,45 @@
-<img src="{{ "/assets/img/layouttk/banner.jpg" | relative_url }}" width="1600" height="900" style="width:100%;height:auto" alt="layouttk">
+<style>
+  .ltk-brand { display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .prose .ltk-brand img { margin:0; width:clamp(157px, 36vw, 212px); height:auto; }
+  .ltk-brand .ltk-night, :root[data-theme=dark] .ltk-brand .ltk-day { display:none; }
+  :root[data-theme=dark] .ltk-brand .ltk-night { display:block; }
+  .ltk-brand a { font-size:.875rem; padding:.5rem 0; }
+  .ltk-steps { display:flex; gap:6px 20px; flex-wrap:wrap; margin:20px 0; font-size:.925rem; }
+  .ltk-steps a { white-space:nowrap; }
+  .ltk-steps a:first-child { font-weight:650; }
+  .prose .ltk-figure { margin:0; }
+  .prose .ltk-figure img { margin:0; width:100%; height:auto; }
+  .ltk-figure figcaption { margin-block:8px; font-size:.8125rem; line-height:1.7; color:var(--color-ink-2); }
+</style>
+<div class="ltk-brand">
+  <img class="ltk-day" src="{{ '/assets/img/layouttk/lockup-light.svg' | relative_url }}" width="510" height="116" alt="layouttk">
+  <img class="ltk-night" src="{{ '/assets/img/layouttk/lockup-dark.svg' | relative_url }}" width="510" height="116" alt="layouttk">
+  {% if page.lang == 'en' %}<a href="{{ '/layouttk/' | relative_url }}" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+  {% else %}<a href="{{ '/layouttk/en/' | relative_url }}" lang="en" hreflang="en">English</a>{% endif %}
+</div>
+{% assign ltk_guide = 'https://layouttk.readthedocs.io/en/latest/' %}
+{% if page.lang == 'en' %}
+<p>Open GDSII and OASIS layouts on macOS, Windows and Linux. Drag a rectangle to export visible layers together, or select a polygon and press <strong>Q</strong> to edit its vertices.</p>
+<nav aria-label="layouttk" class="ltk-steps">
+  <a href="{{ '/assets/files/layouttk-review.html' | relative_url }}">Try the viewer</a>
+  <a href="#downloads">Download 0.11.0</a>
+  <a href="#install">Python and CLI</a>
+  <a href="{{ ltk_guide }}agents.html">MCP and Skill</a>
+</nav>
+<figure class="ltk-figure">
+  <a href="{{ '/assets/files/layouttk-review.html' | relative_url }}"><img width="1290" height="760" alt="Explore the three visible layers of a SiEPIC splitter in the browser" src="{{ '/assets/img/layouttk/svg-clip-desktop.png' | relative_url }}"></a>
+  <figcaption>The macOS app clips three visible layers to one SVG. Switch between English and Simplified Chinese without closing the layout.</figcaption>
+</figure>
+{% else %}
+<p>在 macOS、Windows 和 Linux 上打开 GDSII 和 OASIS。框选一块区域，把可见层导出为一张 SVG。选中多边形后，按 <strong>Q</strong> 修改顶点坐标。</p>
+<nav aria-label="layouttk" class="ltk-steps">
+  <a href="{{ '/assets/files/layouttk-review.html' | relative_url }}">在线试用示例</a>
+  <a href="#downloads">下载 0.11.0</a>
+  <a href="#install">Python 和 CLI</a>
+  <a href="{{ ltk_guide }}zh-CN/agents.html">MCP 和 Skill</a>
+</nav>
+<figure class="ltk-figure">
+  <a href="{{ '/assets/files/layouttk-review.html' | relative_url }}"><img width="1290" height="760" alt="在浏览器中查看 SiEPIC 分光器的三个可见层" src="{{ '/assets/img/layouttk/svg-clip-desktop-zh.png' | relative_url }}"></a>
+  <figcaption>图为 macOS 版。框选三个可见层，导出一张 SVG。审图时可随时切换简体中文和英文。</figcaption>
+</figure>
+{% endif %}

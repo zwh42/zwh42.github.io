@@ -125,9 +125,16 @@ descriptions = project_routes.map do |lang, route|
   check(project.at_css('meta[property="og:title"]')['content'] == title, "layouttk share title on #{route}")
   image = URI(project.at_css('meta[property="og:image"]')['content'])
   check(image.path == '/assets/img/layouttk/banner.jpg' && File.file?(File.join(root, image.path)), "layouttk share image on #{route}")
-  banner = project.at_css('img[alt="layouttk"][src$="/assets/img/layouttk/banner.jpg"]')
-  check(banner && URI(banner['src']).path == image.path && banner['width'] == '1600' && banner['height'] == '900',
-        "layouttk page and share banner agree on #{route}")
+  %w[light dark].each do |mode|
+    src = "/assets/img/layouttk/lockup-#{mode}.svg"
+    logo = project.at_css(%Q{.ltk-brand img[alt="layouttk"][src="#{src}"]})
+    check(logo && logo['width'] == '510' && logo['height'] == '116' && File.file?(File.join(root, src)),
+          "layouttk #{mode} wordmark on #{route}")
+  end
+  preview = '/assets/files/layouttk-review.html'
+  check(project.at_css(%Q{.ltk-steps a[href="#{preview}"]}) && File.file?(File.join(root, preview)),
+        "layouttk offline viewer on #{route}")
+  check(project.at_css('.ltk-figure img[width="1290"][height="760"]'), "layouttk native example on #{route}")
   schema = JSON.parse(project.at_css('script[type="application/ld+json"]').text)
   check(schema.dig('mainEntity', '@type') == 'SoftwareSourceCode', "layouttk structured data on #{route}")
   check(schema.dig('mainEntity', '@id') == project_url + '#software', "shared layouttk software identity on #{route}")

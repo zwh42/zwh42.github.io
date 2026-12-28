@@ -17,7 +17,7 @@ sitemap:
 software:
   name: layouttk
   url: /layouttk/
-  version: "0.10.0"
+  version: "0.11.0"
   same_as: ["https://pypi.org/project/layouttk/", "https://crates.io/crates/layouttk"]
   repository: https://github.com/zwh42/layouttk
   license: https://spdx.org/licenses/MIT.html
@@ -26,17 +26,11 @@ software:
 
 {% include layouttk-brand.html %}
 
-**Get layouttk 0.10.0** · [Installers](#downloads) · [Python and CLI](#install) · [Agent setup](https://layouttk.readthedocs.io/en/latest/agents.html) · [Offline kit](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0-offline.zip)
+## Export a three-layer SVG
 
-Open a GDSII or OASIS file on macOS, Windows or Linux. Drag a box to share a multilayer SVG, or select a polygon and press **Q** to edit its vertices. Reproduce the window and compare revisions on a server with Python, Rust, the CLI or local MCP tools.
+Open the [interferometer](/assets/files/layouttk-review.html) in your browser. Press **R** and drag across the layout to copy the DBU bounds or [MCP arguments](https://layouttk.readthedocs.io/en/latest/agents.html). Share the clipped SVG for a detail view. The HTML contains hidden geometry.
 
-[English manual](https://layouttk.readthedocs.io/en/latest/) · [简体中文](/layouttk/) · [layouttk on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk)
-
-## Share a three-layer SVG from one rectangle
-
-**layouttk 0.10.0** · [Desktop steps](https://layouttk.readthedocs.io/en/latest/desktop.html) · [Examples and scripts](https://layouttk.readthedocs.io/en/latest/layout-exchange.html) · [Industry study](https://layouttk.readthedocs.io/en/latest/industry-workflows.html)
-
-![Clipping a 55 by 30 micrometre photonic splitter into a layered SVG](/assets/img/layouttk/svg-clip-desktop.png)
+**Desktop steps** · [Manual](https://layouttk.readthedocs.io/en/latest/desktop.html) · [Examples and scripts](https://layouttk.readthedocs.io/en/latest/layout-exchange.html) · [Industry study](https://layouttk.readthedocs.io/en/latest/industry-workflows.html)
 
 Show only `1/0`, `1/10` and `1/99` in the SiEPIC example. Press Cmd+3 or Ctrl+3 and drag a box to create [one SVG](https://github.com/zwh42/layouttk/blob/main/docs/downloads/splitter/splitter.svg). Keep the layer view and DBU window to reproduce the picture. Press Cmd+J or Ctrl+J and paste `--window=53000,121000,108000,151000` to zoom or export.
 
@@ -44,25 +38,27 @@ Open the SKY130 inverter example and press **Q**. Change X at point 3 from 1010 
 
 Pick a `68/0` polygon from the top cell in the two-splitter example. Press Q and keep [Only Here](https://github.com/zwh42/layouttk/blob/main/docs/images/instance-editor.png) selected. [Layer-by-layer readback](https://github.com/zwh42/layouttk/blob/main/docs/downloads/instance/review.json) verifies that the other splitter and every label anchor stayed in place.
 
-For a large file press **Cmd+Shift+L** or **Ctrl+Shift+L**. Review layer counts and open just the pairs you need. The result is read-only and can export a layered SVG. The [1 GiB GDSII test](https://github.com/zwh42/layouttk/blob/v0.10.0/desktop/benchmark.md) kept 16,384 rectangles from 16,777,216. KLayout found no geometric difference on the selected layer.
+For a large file press **Cmd+Shift+L** or **Ctrl+Shift+L**. Review layer counts and open just the pairs you need. The result is read-only and can export a layered SVG. The [1 GiB GDSII test](https://github.com/zwh42/layouttk/blob/v0.11.0/desktop/benchmark.md) kept 16,384 rectangles from 16,777,216. KLayout found no geometric difference on the selected layer.
 
-## Desktop downloads
+## Desktop downloads 0.11.0
 {: #downloads}
+
+[layouttk on PyPI](https://pypi.org/project/layouttk/) · [Source on GitHub](https://github.com/zwh42/layouttk) · [Release notes](https://github.com/zwh42/layouttk/releases/tag/v0.11.0)
 
 | System | Desktop downloads |
 | --- | --- |
-| macOS 15+ · Apple silicon / Intel | [DMG](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0-macos-universal.dmg) · [PKG](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0-macos-universal.pkg) · [ZIP](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop-macos-universal.zip) |
-| Windows x64 | [Installer](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0-windows-x64-setup.exe) · [Portable ZIP](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop-windows-x64.zip) |
-| Ubuntu 24.04 · GTK 4 | [DEB x86_64](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop_0.10.0-1_amd64.deb) · [DEB ARM64](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop_0.10.0-1_arm64.deb) · [tar.gz x86_64](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop-linux-x86_64.tar.gz) · [tar.gz ARM64](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop-linux-aarch64.tar.gz) |
-| Enterprise Linux 8 · GTK 3 | [RPM x86_64](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop-0.10.0-1.el8.x86_64.rpm) · [tar.gz EL8](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-desktop-linux-el8-x86_64.tar.gz) |
+| macOS 15+ · Apple silicon / Intel | [DMG](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0-macos-universal.dmg) · [PKG](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0-macos-universal.pkg) · [ZIP](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop-macos-universal.zip) |
+| Windows x64 | [Installer](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0-windows-x64-setup.exe) · [Portable ZIP](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop-windows-x64.zip) |
+| Ubuntu 24.04 · GTK 4 | [DEB x86_64](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop_0.11.0-1_amd64.deb) · [DEB ARM64](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop_0.11.0-1_arm64.deb) · [tar.gz x86_64](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop-linux-x86_64.tar.gz) · [tar.gz ARM64](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop-linux-aarch64.tar.gz) |
+| Enterprise Linux 8 · GTK 3 | [RPM x86_64](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop-0.11.0-1.el8.x86_64.rpm) · [tar.gz EL8](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-desktop-linux-el8-x86_64.tar.gz) |
 
-[Offline kit](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0-offline.zip) · [SHA256SUMS](https://github.com/zwh42/layouttk/releases/download/v0.10.0/SHA256SUMS) · Installers lack publisher signatures and Apple notarization. Check the hashes and follow your organization's installation policy.
+[Offline kit](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0-offline.zip) · [SHA256SUMS](https://github.com/zwh42/layouttk/releases/download/v0.11.0/SHA256SUMS) · Installers lack publisher signatures and Apple notarization. Check the hashes and follow your organization's installation policy.
 
-**Release 0.10.0** · [Desktop and CLI downloads](https://github.com/zwh42/layouttk/releases/tag/v0.10.0) · [Python wheels and source](https://pypi.org/project/layouttk/0.10.0/#files) · [Rust crate](https://crates.io/crates/layouttk/0.10.0)
+**Release 0.11.0** · [Desktop and CLI downloads](https://github.com/zwh42/layouttk/releases/tag/v0.11.0) · [Python wheels and source](https://pypi.org/project/layouttk/0.11.0/#files) · [Rust crate](https://crates.io/crates/layouttk/0.11.0)
 
 ## Inspect a photonic circuit
 
-Open the SiEPIC openEBL interferometer in the [native desktop app](https://layouttk.readthedocs.io/en/latest/desktop.html) for macOS, Windows or Linux. Isolate layer `1/0` to inspect the waveguides, then show `1/10` to locate the pins. Pick a waveguide to trace its instance path. On macOS you can also create a design and export GDSII or OASIS. The desktop preview can measure distances, check conversion limits and jump to geometry or label changes between files.
+Open the SiEPIC openEBL interferometer in the [native desktop app](https://layouttk.readthedocs.io/en/latest/desktop.html) for macOS, Windows or Linux. Isolate layer `1/0` to inspect the waveguides, then show `1/10` to locate the pins. Pick a waveguide to trace its instance path. On macOS you can also create a design and export GDSII or OASIS. The desktop app can measure distances, check conversion limits and jump to geometry or label changes between files.
 
 * [Check a design](https://layouttk.readthedocs.io/en/latest/engineering.html) with spatial queries or optional KLayout rules. Run a repeatable JSON job with `layouttk-flow`. MCP export requires an explicit `--output-root` and input digest.
 * [Connect photonic components](https://layouttk.readthedocs.io/en/latest/photonics-design.html) with `layouttk.photonics`. Generate rings with 150, 200 and 250 nm coupling gaps and read the PinRec markers back from both formats.
@@ -94,16 +90,16 @@ Standalone archives include English and Simplified Chinese guides and an Agent S
 
 ## Connect an agent
 
-For a client supporting uv and MCPB 0.4, install the [read-only extension](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0.mcpb) and select a dedicated folder of approved inputs. From a terminal, run these commands in a fresh virtual environment. The last command prints a client configuration for an existing `review` directory.
+For a client supporting uv and MCPB 0.4, install the [read-only extension](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0.mcpb) and select a dedicated folder of approved inputs. From a terminal, run these commands in a fresh virtual environment. The last command prints a client configuration for an existing `review` directory.
 
 ```sh
-python -m pip install "layouttk[mcp]==0.10.0"
+python -m pip install "layouttk[mcp]==0.11.0"
 layouttk-skill install .agents/skills
 layouttk-skill check .agents/skills
 layouttk-mcp --root review --print-config
 ```
 
-For `layout_drc`, run `python -m pip install "layouttk[mcp,drc]==0.10.0"` in the server environment and restart the Python server. The [MCPB 0.10.0 extension](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zwh42%2Flayouttk/versions/0.10.0) uses the base MCP dependencies. It can preview clips and read KLayout markers without the optional rule engine.
+For `layout_drc`, run `python -m pip install "layouttk[mcp,drc]==0.11.0"` in the server environment and restart the Python server. The [MCPB 0.11.0 extension](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.zwh42%2Flayouttk/versions/0.11.0) uses the base MCP dependencies. It can preview clips and read KLayout markers without the optional rule engine.
 
 Read `layouttk://session` and ask the agent to scan the layers before previewing a clip with `layout_svg`. See [permissions and examples](https://layouttk.readthedocs.io/en/latest/agents.html). The [offline Skill](/assets/files/layouttk-agent-examples.zip) includes six exercises in English and Chinese.
 
@@ -117,7 +113,7 @@ cargo install layouttk --locked
 
 For offline installation, download the wheel for your platform and run `python -m pip install --no-index --no-deps PATH_TO_WHEEL.whl` with CPython 3.11 or newer. Core layout operations require no third-party Python packages.
 
-With Node.js 18+, download the [CLI tarball](https://github.com/zwh42/layouttk/releases/download/v0.10.0/layouttk-0.10.0.tgz) and run `npm install -g ./layouttk-0.10.0.tgz`.
+With Node.js 18+, download the [CLI tarball](https://github.com/zwh42/layouttk/releases/download/v0.11.0/layouttk-0.11.0.tgz) and run `npm install -g ./layouttk-0.11.0.tgz`.
 
 Use Homebrew on macOS and Linux or run `cargo install layouttk --locked`. [Prebuilt CLI archives](https://github.com/zwh42/layouttk#installation) cover Apple silicon, Intel Mac, Linux x86_64 and ARM64, and Windows x64.
 
@@ -217,4 +213,4 @@ Convert the Mona Lisa JPEG to grayscale with Pillow and use NumPy to select pixe
 
 [See the Python example](https://layouttk.readthedocs.io/en/latest/raster-images.html#turn-the-mona-lisa-into-an-oasis-layout) · [Download the OASIS file](https://raw.githubusercontent.com/zwh42/layouttk/main/.agents/skills/layouttk/assets/mona-lisa/mona-lisa.oas) · [Download the offline examples](/assets/files/layouttk-agent-examples.zip) · [Public-domain image source](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg)
 
-layouttk 0.10.0 uses the [MIT License](https://github.com/zwh42/layouttk/blob/main/LICENSE).
+layouttk 0.11.0 uses the [MIT License](https://github.com/zwh42/layouttk/blob/main/LICENSE).
