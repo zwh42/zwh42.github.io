@@ -131,10 +131,15 @@ descriptions = project_routes.map do |lang, route|
     check(logo && logo['width'] == '510' && logo['height'] == '116' && File.file?(File.join(root, src)),
           "layouttk #{mode} wordmark on #{route}")
   end
-  preview = '/assets/files/layouttk-review.html'
-  check(project.at_css(%Q{.ltk-steps a[href="#{preview}"]}) && File.file?(File.join(root, preview)),
-        "layouttk offline viewer on #{route}")
-  check(project.at_css('.ltk-figure img[width="1290"][height="760"]'), "layouttk native example on #{route}")
+  demo_3d = '/assets/files/layouttk-3d.html'
+  ['/assets/files/layouttk-review.html', demo_3d].each do |preview|
+    check(project.at_css(%Q{.ltk-steps a[href="#{preview}"]}) && File.file?(File.join(root, preview)),
+          "layouttk offline viewer #{preview} on #{route}")
+  end
+  screenshot = "/assets/img/layouttk/viewer-3d#{lang == 'zh-CN' ? '-zh' : ''}.png"
+  figure = project.at_css(%Q{.ltk-figure a[href="#{demo_3d}"] img[src="#{screenshot}"]})
+  check(figure && figure['width'] == '1160' && figure['height'] == '720' && File.file?(File.join(root, screenshot)),
+        "layouttk native 3D example on #{route}")
   schema = JSON.parse(project.at_css('script[type="application/ld+json"]').text)
   check(schema.dig('mainEntity', '@type') == 'SoftwareSourceCode', "layouttk structured data on #{route}")
   check(schema.dig('mainEntity', '@id') == project_url + '#software', "shared layouttk software identity on #{route}")
